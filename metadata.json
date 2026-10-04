@@ -1,0 +1,6 @@
+{
+  "name": "MediDoc AI - Hospital & Medical Document Analyzer",
+  "description": "Clinical-grade AI document intelligence platform for hospital record ingestion, OCR entity extraction, LOINC/ICD-10/RxNorm normalization, grounded clinical summaries, and human-in-the-loop review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
