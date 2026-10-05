@@ -1,6 +1,6 @@
 {
   "name": "MediDoc AI - Hospital & Medical Document Analyzer",
-  "description": "Clinical-grade AI document intelligence platform for hospital record ingestion, OCR entity extraction, LOINC/ICD-10/RxNorm normalization, grounded clinical summaries, and human-in-the-loop review.",
+  "description": "Clinical-grade Indian medical document analyzer with Ayushman Bharat Digital Mission (ABDM) integration, ABHA health records, NABL lab telemetry, PM-JAY & DPDP Act 2023 compliance.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

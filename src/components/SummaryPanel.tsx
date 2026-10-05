@@ -96,7 +96,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({
     const url = URL.createObjectURL(blob);
     const a = window.document.createElement('a');
     a.href = url;
-    a.download = `FHIR-R4-${document.id}.json`;
+    a.download = `ABDM-NRCeS-FHIR-R4-${document.id}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -262,7 +262,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({
             {activeFormat === 'insurance' && (
               <div className="p-4 rounded-xl bg-slate-800/80 border border-purple-800/50 leading-relaxed text-slate-200">
                 <div className="font-semibold text-purple-300 text-xs mb-2 uppercase tracking-wider">
-                  Utilization Review & InterQual Inpatient Justification Audit
+                  Ayushman Bharat (PM-JAY) &amp; Cashless TPA Health Insurance Audit (IRDAI Compliant)
                 </div>
                 <p className="text-slate-200 text-xs leading-relaxed">
                   {summaries.insuranceAuditText}

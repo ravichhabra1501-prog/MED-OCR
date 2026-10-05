@@ -129,7 +129,9 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-950 text-teal-300 border border-teal-700">
                   Doctor Clinical Workstation
                 </span>
-                <span className="text-xs text-slate-400 font-mono">NPI: 1982736410</span>
+                <span className="text-xs text-teal-400 font-mono bg-teal-950/70 px-2 py-0.5 rounded border border-teal-800">
+                  NMC Reg: MCI-28491 • HPR ID: 91-DOC-28491
+                </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-bold text-white mt-1">
                 {doctorUser.name}

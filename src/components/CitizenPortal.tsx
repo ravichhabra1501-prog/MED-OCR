@@ -71,18 +71,37 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
               {patient.name.charAt(0)}
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-900 text-teal-300 border border-teal-700">
                   Verified Citizen Health Portal
                 </span>
-                <span className="text-xs text-slate-400 font-mono">ID: {patient.mrn}</span>
+                <span className="text-xs text-orange-300 bg-orange-950/80 px-2 py-0.5 rounded-full border border-orange-800 font-semibold flex items-center gap-1">
+                  🇮🇳 ABHA: {patient.abhaId || '91-4821-3901-8842'}
+                </span>
+                {patient.abhaAddress && (
+                  <span className="text-xs text-emerald-300 font-mono bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800">
+                    {patient.abhaAddress}
+                  </span>
+                )}
+                <span className="text-xs text-slate-400 font-mono">MRN: {patient.mrn}</span>
               </div>
               <h1 className="text-xl sm:text-2xl font-bold text-white mt-1">
                 Welcome back, {patient.name}
               </h1>
-              <p className="text-xs text-slate-300 mt-0.5">
-                Primary Attending Physician: <span className="font-semibold text-teal-300">{patient.primaryPhysician}</span> • Hospital Care ID: {patient.id}
+              <p className="text-xs text-slate-300 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>Primary Physician: <strong className="text-teal-300">{patient.primaryPhysician}</strong></span>
+                <span>•</span>
+                <span>City: <strong className="text-slate-200">{patient.city || 'New Delhi, India'}</strong></span>
+                <span>•</span>
+                <span>Coverage: <strong className="text-amber-300">{patient.insuranceScheme || 'PM-JAY Ayushman Bharat / Cashless TPA'}</strong></span>
               </p>
+              <div className="mt-2 text-[11px] text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 bg-slate-900/60 px-2.5 py-1 rounded-lg border border-slate-800">
+                <span className="text-rose-400 font-bold">🚨 24x7 Emergency Helplines:</span>
+                <span>Ambulance: <strong className="text-white">108</strong></span>
+                <span>Emergency: <strong className="text-white">112</strong></span>
+                <span>ABDM Helpline: <strong className="text-teal-300">14477</strong></span>
+                <span>Senior Citizen / Ayushman: <strong className="text-amber-300">14555</strong></span>
+              </div>
             </div>
           </div>
 
@@ -308,9 +327,15 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="font-mono text-teal-400 text-[11px] px-2 py-0.5 rounded bg-teal-950 border border-teal-800">
-                        {doc.id}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono text-teal-400 text-[11px] px-2 py-0.5 rounded bg-teal-950 border border-teal-800">
+                          {doc.id}
+                        </span>
+                        <span className="text-[10px] text-cyan-300 font-mono bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-800 flex items-center gap-1">
+                          <FileText className="w-2.5 h-2.5" />
+                          <span>Clinical PDF</span>
+                        </span>
+                      </div>
                       <span className="text-slate-400 text-[11px]">
                         {doc.uploadedAt.split('T')[0]}
                       </span>

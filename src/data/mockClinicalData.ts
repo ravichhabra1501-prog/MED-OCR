@@ -13,89 +13,89 @@ import {
 export const MOCK_USERS: UserProfile[] = [
   {
     id: 'USR-DOC-101',
-    name: 'Dr. Evelyn Reed, MD',
-    title: 'Attending Physician, Internal Medicine & Cardiology',
-    department: 'Cardiovascular Medicine',
+    name: 'Dr. Arvind Swaminathan, MD, DM',
+    title: 'Senior Consultant Interventional Cardiologist (NMC Reg #MCI-28491)',
+    department: 'Department of Cardiology & CCU',
     role: 'DOCTOR',
-    avatar: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&auto=format&fit=crop&q=80',
+    avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&auto=format&fit=crop&q=80',
   },
   {
     id: 'USR-NUR-102',
-    name: 'Sarah Chen, RN, BSN',
-    title: 'Charge Nurse, Step-Down Telemetry Unit',
-    department: 'Inpatient Nursing',
+    name: 'Sister Anjali Nair, B.Sc Nursing, RN',
+    title: 'Nursing Superintendent, Coronary Care Telemetry Unit',
+    department: 'Inpatient Nursing & Critical Care',
     role: 'NURSE',
     avatar: 'https://images.unsplash.com/photo-1594824813576-9694726b2b73?w=150&auto=format&fit=crop&q=80',
   },
   {
     id: 'USR-PHARM-103',
-    name: 'Priya Patel, PharmD, BCPS',
-    title: 'Clinical Pharmacotherapy Specialist',
-    department: 'Clinical Pharmacy Services',
+    name: 'Priya Patel, PharmD, R.Ph',
+    title: 'Chief Clinical Pharmacotherapy Specialist (PCI #PCI-GUJ-7419)',
+    department: 'Hospital Pharmacy & Medication Safety',
     role: 'PHARMACIST',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
   },
   {
     id: 'USR-LAB-104',
-    name: 'Marcus Vance, MLS(ASCP)',
-    title: 'Senior Clinical Laboratory Scientist',
-    department: 'Pathology & Diagnostic Laboratory',
+    name: 'Manish Verma, M.Sc (MLT)',
+    title: 'Senior Clinical Biochemist & Quality Manager (NABL Certified)',
+    department: 'Central Diagnostic Laboratory & Pathology',
     role: 'LAB_TECHNICIAN',
-    avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&auto=format&fit=crop&q=80',
-  },
-  {
-    id: 'USR-RAD-105',
-    name: 'Dr. Aris Thorne, MD',
-    title: 'Consultant Radiologist',
-    department: 'Diagnostic Radiology & Nuclear Imaging',
-    role: 'RADIOLOGIST',
     avatar: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=150&auto=format&fit=crop&q=80',
   },
   {
+    id: 'USR-RAD-105',
+    name: 'Dr. Rajeshwari Sengupta, MD, DNB',
+    title: 'Consultant Radiologist & Imaging Specialist (NMC Reg #WB-49102)',
+    department: 'Diagnostic Radiology, CT & MRI',
+    role: 'RADIOLOGIST',
+    avatar: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&auto=format&fit=crop&q=80',
+  },
+  {
     id: 'USR-HIM-106',
-    name: 'Elena Rostova, RHIA',
-    title: 'Director of Health Information Management',
-    department: 'Medical Records & Coding',
+    name: 'Kavita Krishnan, RHIA',
+    title: 'Head of Health Information Management & NABH Coordinator',
+    department: 'Medical Records & ABDM Data Registry',
     role: 'MEDICAL_RECORD_OFFICER',
     avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80',
   },
   {
     id: 'USR-INS-107',
-    name: 'David Miller',
-    title: 'Senior Medical Claims & Utilization Reviewer',
-    department: 'Utilization Review & Revenue Cycle',
+    name: 'Deepak Verma',
+    title: 'Chief TPA & Ayushman Bharat (PM-JAY) Claims Officer',
+    department: 'Cashless Insurance & Revenue Cycle',
     role: 'INSURANCE_REVIEWER',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
   },
   {
     id: 'USR-ADM-108',
-    name: 'Grace Holloway, MHA',
-    title: 'Chief Medical Operations Officer',
-    department: 'Hospital Administration',
+    name: 'Dr. Shailesh Rao, MHA',
+    title: 'Medical Superintendent & Director of Hospital Operations',
+    department: 'Hospital Administration & NABH Quality',
     role: 'HOSPITAL_ADMIN',
-    avatar: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=150&auto=format&fit=crop&q=80',
+    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
   },
   {
     id: 'USR-PAT-109',
-    name: 'Robert Kowalski',
-    title: 'Verified Patient (MyHealth Portal)',
-    department: 'Patient Access',
+    name: 'Rajesh Sharma',
+    title: 'Verified Citizen (ABHA: 91-4821-3901-8842)',
+    department: 'Patient Access & ABDM Personal Health Records',
     role: 'PATIENT',
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
   },
   {
     id: 'USR-RES-110',
     name: 'Dr. Neil Kapoor, PhD',
-    title: 'Principal Health Data Scientist & Epidemiologist',
-    department: 'Clinical Informatics & Research',
+    title: 'Principal Health Data Scientist & Epidemiologist (ICMR / AIIMS)',
+    department: 'Clinical Informatics & ICMR Registry',
     role: 'RESEARCHER',
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
   },
   {
     id: 'USR-SYS-111',
-    name: 'Alex Mercer, CISSP',
-    title: 'Chief Information Security Officer & System Admin',
-    department: 'Information Security & Compliance',
+    name: 'Alok Mehra, CISSP',
+    title: 'Chief Information Security Officer & ABDM Gateway Lead',
+    department: 'Health Informatics, DPDPA & Cyber Security',
     role: 'SYSTEM_ADMIN',
     avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80',
   },
@@ -104,83 +104,103 @@ export const MOCK_USERS: UserProfile[] = [
 export const MOCK_PATIENTS: Patient[] = [
   {
     id: 'P-102945',
-    name: 'Robert Kowalski',
-    mrn: 'MRN-489201',
+    name: 'Rajesh Sharma',
+    mrn: 'MRN-DEL-489201',
+    abhaId: '91-4821-3901-8842',
+    abhaAddress: 'rajesh.sharma@abdm',
+    city: 'New Delhi',
+    hospitalName: 'Fortis Escorts Heart Institute & AIIMS New Delhi',
+    insuranceScheme: 'PM-JAY Ayushman Bharat & Star Health Cashless',
     dob: '1968-04-12',
     gender: 'Male',
     bloodType: 'A+',
-    primaryPhysician: 'Dr. Evelyn Reed, MD',
+    primaryPhysician: 'Dr. Arvind Swaminathan, MD, DM',
     activeConditions: [
       'Type 2 Diabetes Mellitus (E11.65)',
-      'Acute NSTEMI (I21.4)',
-      'Essential Hypertension (I10)',
-      'Hyperlipidemia (E78.00)',
+      'Acute NSTEMI s/p DES to LAD (I21.4)',
+      'Essential Hypertension, Stage 2 (I10)',
+      'Primary Hypercholesterolemia (E78.00)',
     ],
-    knownAllergies: ['Penicillin (Anaphylaxis/Urticaria)'],
+    knownAllergies: ['Penicillin (Severe Anaphylaxis)'],
     recentEncounters: [
       {
         encounterId: 'ENC-55018',
         date: '2026-09-18',
-        department: 'Cardiology Inpatient',
-        type: 'Inpatient Hospitalization',
+        department: 'Cardiology Inpatient & Cath Lab',
+        type: 'Inpatient Hospitalization & Stent Placement',
+        hospital: 'Fortis Escorts Heart Institute, New Delhi',
       },
       {
         encounterId: 'ENC-54902',
         date: '2026-08-04',
-        department: 'Diagnostic Laboratory',
-        type: 'Outpatient Lab Panel',
+        department: 'Diagnostic Laboratory (NABL Accredited)',
+        type: 'Outpatient Comprehensive Metabolic Panel',
+        hospital: 'Dr. Lal PathLabs / AIIMS Diagnostic Core',
       },
       {
         encounterId: 'ENC-53811',
         date: '2026-06-12',
-        department: 'Radiology',
-        type: 'Chest CT Angiography',
+        department: 'Radiology & Imaging',
+        type: 'Chest CT Coronary Angiogram',
+        hospital: 'AIIMS New Delhi',
       },
     ],
   },
   {
     id: 'P-102946',
-    name: 'Eleanor Vance',
-    mrn: 'MRN-489202',
+    name: 'Sunita Patel',
+    mrn: 'MRN-MUM-489202',
+    abhaId: '91-7723-4019-2184',
+    abhaAddress: 'sunita.patel@abdm',
+    city: 'Mumbai',
+    hospitalName: 'Kokilaben Dhirubhai Ambani Hospital, Mumbai',
+    insuranceScheme: 'Ayushman Bharat PM-JAY Gold Card Holder',
     dob: '1974-11-29',
     gender: 'Female',
     bloodType: 'O-',
-    primaryPhysician: 'Dr. Gregory House, MD',
+    primaryPhysician: 'Dr. Vikramaditya Joshi, MD, DM',
     activeConditions: [
       'Chronic Kidney Disease Stage 4 (N18.4)',
       'Severe Hyperkalemia (E87.5)',
-      'Secondary Hyperparathyroidism',
+      'Diabetic Nephropathy & Secondary Hyperparathyroidism',
     ],
     knownAllergies: ['Sulfa Antibiotics', 'Codeine'],
     recentEncounters: [
       {
         encounterId: 'ENC-55022',
         date: '2026-09-22',
-        department: 'Nephrology & Renal Care',
-        type: 'Emergency Dialysis Evaluation',
+        department: 'Nephrology & Renal Dialysis Unit',
+        type: 'Emergency Dialysis Evaluation & Potassium Protocol',
+        hospital: 'Kokilaben Hospital, Mumbai',
       },
     ],
   },
   {
     id: 'P-102947',
-    name: 'Marcus Brody',
-    mrn: 'MRN-489203',
+    name: 'Amitav Banerjee',
+    mrn: 'MRN-KOL-489203',
+    abhaId: '91-3810-5928-1104',
+    abhaAddress: 'amitav.banerjee@abdm',
+    city: 'Kolkata',
+    hospitalName: 'Manipal Hospital & AMRI, Kolkata',
+    insuranceScheme: 'Cashless TPA (Niva Bupa Health Insurance)',
     dob: '1959-02-18',
     gender: 'Male',
     bloodType: 'B+',
-    primaryPhysician: 'Dr. Sarah Connor, MD',
+    primaryPhysician: 'Dr. Rajeshwari Sengupta, MD, DNB',
     activeConditions: [
-      'COPD Exacerbation (J44.1)',
-      'Community-Acquired Pneumonia (J18.9)',
+      'COPD with Acute Infectious Exacerbation (J44.1)',
+      'Right Lower Lobe Bacterial Pneumonia (J18.9)',
       'Coronary Artery Disease',
     ],
-    knownAllergies: ['Iodinated Contrast Media (Mild Hives)'],
+    knownAllergies: ['Iodinated Contrast Media (Mild Urticaria)'],
     recentEncounters: [
       {
         encounterId: 'ENC-55030',
         date: '2026-09-25',
-        department: 'Pulmonology',
-        type: 'Diagnostic Chest CT',
+        department: 'Pulmonology & Respiratory Care',
+        type: 'Diagnostic High-Resolution Chest CT (HRCT)',
+        hospital: 'Manipal Hospital, Kolkata',
       },
     ],
   },
@@ -210,13 +230,14 @@ export const MOCK_DOCUMENTS: MedicalDocument[] = [
     pages: [
       {
         pageNumber: 1,
-        rawText: `METROPOLITAN UNIVERSITY HOSPITAL & HEART INSTITUTE
-1200 HEALTH SCIENCES BLVD, SUITE 400
-CLINICAL DISCHARGE SUMMARY & MEDICAL RECORD
-PATIENT NAME: Robert Kowalski | MRN: MRN-489201 | DOB: 1968-04-12 | GENDER: Male
+        rawText: `ALL INDIA INSTITUTE OF MEDICAL SCIENCES (AIIMS) & ASSOCIATED CARDIAC CENTRE
+FORTIS ESCORTS HEART INSTITUTE, OKHLA ROAD, NEW DELHI - 110025
+CLINICAL DISCHARGE SUMMARY & ABDM ELECTRONIC HEALTH RECORD
+PATIENT NAME: Rajesh Sharma | MRN: MRN-DEL-489201 | ABHA ID: 91-4821-3901-8842
+DOB: 1968-04-12 | GENDER: Male | ABHA ADDRESS: rajesh.sharma@abdm
 ADMISSION DATE: 2026-09-14 | DISCHARGE DATE: 2026-09-18
-ATTENDING PHYSICIAN: Dr. Evelyn Reed, MD, FACC (NPI: 1982736410)
-SERVICE: Cardiovascular Inpatient Care | ROOM: Cardiac Telemetry 402B
+ATTENDING PHYSICIAN: Dr. Arvind Swaminathan, MD, DM, FACC (NMC Reg #MCI-28491)
+SERVICE: Cardiovascular Inpatient & Interventional CCU | ROOM: Telemetry Bed CCU-402B
 
 1. PRINCIPAL DIAGNOSIS AT DISCHARGE:
 - Acute Non-ST Segment Elevation Myocardial Infarction (NSTEMI) [ICD-10: I21.4]
@@ -229,23 +250,23 @@ SERVICE: Cardiovascular Inpatient Care | ROOM: Cardiac Telemetry 402B
 - Patient denies any known adverse reactions to iodinated radiocontrast or aspirin.
 
 3. HOSPITAL COURSE & CLINICAL SUMMARY:
-58-year-old male with long-standing Type 2 Diabetes presented via EMS with retrosternal substernal chest pressure radiating to left mandible, accompanied by diaphoresis and acute dyspnea. Initial troponin I peaked at 0.42 ng/mL (reference < 0.04 ng/mL). Coronary angiography on 2026-09-15 demonstrated 85% mid-LAD stenosis; successful drug-eluting stent (DES, Xience 3.0 x 18 mm) was deployed with TIMI 3 flow restored. Post-procedure telemetry showed stable sinus rhythm without recurrent ischemia. Admission glucose was 324 mg/dL with trace ketones, stabilized via insulin infusion and transitioned to oral antihyperglycemics. At discharge, patient is hemodynamically stable, ambulating room air without chest pain or dyspnea.`,
+58-year-old male with long-standing Type 2 Diabetes presented via emergency with retrosternal substernal chest pressure radiating to left mandible, accompanied by diaphoresis and acute dyspnea. Initial troponin I peaked at 0.42 ng/mL (reference < 0.04 ng/mL). Coronary angiography on 2026-09-15 demonstrated 85% mid-LAD stenosis; successful drug-eluting stent (DES, Xience 3.0 x 18 mm) was deployed with TIMI 3 flow restored. Post-procedure telemetry showed stable sinus rhythm without recurrent ischemia. Admission glucose was 324 mg/dL with trace ketones, stabilized via insulin infusion and transitioned to oral antihyperglycemics. At discharge, patient is hemodynamically stable, ambulating room air without chest pain or dyspnea.`,
         ocrConfidence: 0.96,
-        pageHeader: 'Metropolitan University Hospital - Discharge Record Page 1 of 2',
+        pageHeader: 'AIIMS & Fortis Escorts Heart Institute - ABDM Discharge Record Page 1 of 2',
       },
       {
         pageNumber: 2,
-        rawText: `METROPOLITAN UNIVERSITY HOSPITAL - DISCHARGE SUMMARY (PAGE 2)
-PATIENT: Robert Kowalski | MRN: MRN-489201 | ENCOUNTER: ENC-55018
+        rawText: `AIIMS & FORTIS ESCORTS HEART INSTITUTE - DISCHARGE SUMMARY (PAGE 2)
+PATIENT: Rajesh Sharma | MRN: MRN-DEL-489201 | ABHA ID: 91-4821-3901-8842 | ENCOUNTER: ENC-55018
 
 4. DISCHARGE MEDICATIONS (RECONCILED):
-1. Metformin Hydrochloride: 500 mg PO BID (twice daily with meals) [RxNorm: 860975]
+1. Metformin Hydrochloride (Glycomet SR): 500 mg PO BID (twice daily with meals) [RxNorm: 860975]
    *NOTE: OCR scan indicates possible smudge on handwritten dosage line; review recommended.
-2. Lisinopril: 20 mg PO QD (once daily every morning) [RxNorm: 314076]
-3. Atorvastatin Calcium: 40 mg PO QHS (once daily at bedtime) [RxNorm: 259255]
-4. Clopidogrel Bisulfate (Plavix): 75 mg PO QD (duration 12 months minimum for stent protection) [RxNorm: 309362]
-5. Aspirin (Ecotrin): 81 mg PO QD indefinitely [RxNorm: 243670]
-6. Nitroglycerin: 0.4 mg SL PRN every 5 mins x3 for acute chest pain [RxNorm: 312087]
+2. Lisinopril (Listril / Telma): 20 mg PO QD (once daily every morning) [RxNorm: 314076]
+3. Atorvastatin Calcium (Atorva): 40 mg PO QHS (once daily at bedtime) [RxNorm: 259255]
+4. Clopidogrel Bisulfate (Deplatt / Clopilet): 75 mg PO QD (duration 12 months minimum for stent protection) [RxNorm: 309362]
+5. Aspirin Gastro-resistant (Ecosprin): 75 mg PO QD indefinitely [RxNorm: 243670]
+6. Nitroglycerin (Sorbitrate): 0.4 mg SL PRN every 5 mins x3 for acute chest pain [RxNorm: 312087]
 
 5. CRITICAL LABORATORY TREND AT DISCHARGE (2026-09-18 07:00):
 - Cardiac Troponin I: 0.08 ng/mL (down from peak 0.42 ng/mL) [LOINC: 49563-0] (Borderline High)
@@ -261,12 +282,12 @@ PATIENT: Robert Kowalski | MRN: MRN-489201 | ENCOUNTER: ENC-55018
 - Physical exam reveals NO peripheral pedal edema and lungs clear to auscultation bilaterally.
 
 7. FOLLOW-UP & DISCHARGE INSTRUCTIONS:
-- Cardiology clinic follow-up with Dr. Reed in 10-14 days with repeat ECG and renal panel.
+- Cardiology clinic follow-up with Dr. Arvind Swaminathan in 10-14 days with repeat ECG and renal panel.
 - Endocrinologist appointment in 3 weeks for ongoing diabetes optimization.
-- Cardiac Rehabilitation phase II referral submitted.
+- Cardiac Rehabilitation phase II referral submitted under Ayushman Bharat wellness program.
 - Strict instructions given regarding dual antiplatelet therapy (DAPT); DO NOT STOP Aspirin or Clopidogrel without consulting cardiologist.`,
         ocrConfidence: 0.92,
-        pageHeader: 'Metropolitan University Hospital - Discharge Record Page 2 of 2',
+        pageHeader: 'AIIMS & Fortis Escorts Heart Institute - ABDM Discharge Record Page 2 of 2',
       },
     ],
     diagnoses: [
@@ -285,7 +306,7 @@ PATIENT: Robert Kowalski | MRN: MRN-489201 | ENCOUNTER: ENC-55018
           exactQuote: 'Acute Non-ST Segment Elevation Myocardial Infarction (NSTEMI) [ICD-10: I21.4]',
         },
         reviewStatus: 'approved',
-        reviewedBy: 'Dr. Evelyn Reed, MD',
+        reviewedBy: 'Dr. Arvind Swaminathan, MD, DM',
       },
       {
         id: 'DX-102',
@@ -302,7 +323,7 @@ PATIENT: Robert Kowalski | MRN: MRN-489201 | ENCOUNTER: ENC-55018
           exactQuote: 'Type 2 Diabetes Mellitus with hyperosmolar state, resolved [ICD-10: E11.65]',
         },
         reviewStatus: 'approved',
-        reviewedBy: 'Dr. Evelyn Reed, MD',
+        reviewedBy: 'Dr. Arvind Swaminathan, MD, DM',
       },
       {
         id: 'DX-103',
@@ -422,21 +443,21 @@ PATIENT: Robert Kowalski | MRN: MRN-489201 | ENCOUNTER: ENC-55018
       },
       {
         id: 'MED-105',
-        text: 'Aspirin (Ecotrin): 81 mg PO QD',
-        normalizedName: 'Aspirin 81 MG Delayed Release Tablet',
+        text: 'Aspirin Gastro-resistant (Ecosprin): 75 mg PO QD',
+        normalizedName: 'Aspirin 75 MG Gastro-resistant Delayed Release Tablet',
         rxNormCode: '243670',
-        brandName: 'Bayer / Ecotrin',
-        dose: '81 mg',
+        brandName: 'Ecosprin 75 (USV Ltd)',
+        dose: '75 mg',
         route: 'Oral (PO)',
         frequency: 'QD (Daily)',
         duration: 'Indefinitely',
-        indication: 'Secondary cardiovascular prevention',
+        indication: 'Secondary cardiovascular prevention & stent patency',
         confidence: 0.98,
         source: {
           documentId: 'DOC-88211',
           page: 2,
           boundingBox: { ymin: 28, xmin: 3, ymax: 32, xmax: 52 },
-          exactQuote: 'Aspirin (Ecotrin): 81 mg PO QD indefinitely',
+          exactQuote: 'Aspirin Gastro-resistant (Ecosprin): 75 mg PO QD indefinitely',
         },
         reviewStatus: 'approved',
       },
@@ -645,25 +666,25 @@ PATIENT: Robert Kowalski | MRN: MRN-489201 | ENCOUNTER: ENC-55018
     ],
     summaries: {
       oneParagraph:
-        'Robert Kowalski, a 58-year-old male with Type 2 Diabetes and Hypertension, was admitted on 2026-09-14 with acute NSTEMI and underwent successful drug-eluting stent placement to an 85% mid-LAD stenosis. Post-procedure clinical course was uncomplicated with troponin clearance from 0.42 to 0.08 ng/mL and hyperglycemia stabilization. He is discharged in stable condition on dual antiplatelet therapy (Aspirin + Clopidogrel), statin, ACE inhibitor, and oral hypoglycemic, with cardiology follow-up in 10-14 days. Penicillin allergy is absolute.',
+        'Rajesh Sharma, a 58-year-old male with Type 2 Diabetes and Hypertension, was admitted on 2026-09-14 with acute NSTEMI and underwent successful drug-eluting stent (DES) placement to an 85% mid-LAD stenosis at Fortis Escorts Heart Institute / AIIMS Cardiac Centre. Post-procedure clinical course was uncomplicated with troponin clearance from 0.42 to 0.08 ng/mL and hyperglycemia stabilization. He is discharged in stable condition on dual antiplatelet therapy (Ecosprin + Clopidogrel), Atorvastatin, Lisinopril, and oral hypoglycemic, with cardiology follow-up with Dr. Arvind Swaminathan in 10-14 days. Penicillin allergy is absolute.',
       sbarHandover: {
         situation:
           '58 y/o male discharged status-post NSTEMI and mid-LAD DES revascularization, now clinically stable without anginal symptoms.',
         background:
-          'History of poorly controlled T2D (HbA1c 8.9%), hypertension, and severe penicillin anaphylaxis. Stented 2026-09-15 with TIMI 3 flow.',
+          'ABHA ID: 91-4821-3901-8842. History of T2D (HbA1c 8.9%), hypertension, and severe penicillin anaphylaxis. Stented 2026-09-15 with TIMI 3 flow.',
         assessment:
           'Hemodynamically stable (BP 128/78, SpO2 98%). Elevated baseline creatinine (1.42 mg/dL) requires close follow-up with Lisinopril therapy. Metformin OCR dose requires review confirmation.',
         recommendation:
-          'Enforce strict DAPT compliance (Aspirin 81mg + Plavix 75mg daily x12 mo minimum). Order repeat basic metabolic panel and ECG at 10-day clinic visit. Do not administer beta-lactam antibiotics.',
+          'Enforce strict DAPT compliance (Ecosprin 75mg + Deplatt / Clopilet 75mg daily x12 mo minimum). Order repeat basic metabolic panel and ECG at 10-day clinic visit. Do not administer beta-lactam antibiotics.',
       },
       dischargeSummaryText:
         'Patient admitted for acute coronary syndrome. Underwent cardiac catheterization with DES to mid-LAD. Clinical biomarkers stabilized. Discharged home on 6 reconciled medications with detailed lifestyle, cardiac rehabilitation, and emergency return instructions.',
       medicationReconciliationText:
-        'Reconciled 6 discharge medications. Verified Dual Antiplatelet Therapy (DAPT) protocol with Aspirin 81 mg daily and Clopidogrel 75 mg daily. Atorvastatin 40 mg QHS initiated for secondary prevention. Note: Metformin 500 mg PO BID flagged for human review due to low OCR confidence on handwritten slip.',
+        'Reconciled 6 discharge medications. Verified Dual Antiplatelet Therapy (DAPT) protocol with Ecosprin 75 mg daily and Clopidogrel (Deplatt / Clopilet) 75 mg daily. Atorvastatin (Atorva) 40 mg QHS initiated for secondary prevention. Note: Metformin 500 mg PO BID flagged for human review due to low OCR confidence on handwritten slip.',
       patientFriendlyText:
-        'You were treated for a heart event caused by a narrowed blood vessel, which was opened with a small tube called a stent. Your heart is recovering well. It is extremely important that you take your blood thinner medications (Aspirin and Plavix) every single day without missing a dose so your stent stays clear. Remember you are allergic to penicillin. Call your doctor immediately if you have chest pain, shortness of breath, or unusual bruising.',
+        'You were treated for a heart event caused by a narrowed blood vessel, which was opened with a small tube called a stent at Fortis Escorts & AIIMS Heart Centre. Your heart is recovering well. It is extremely important that you take your blood thinner medications (Ecosprin and Plavix) every single day without missing a dose so your stent stays clear. Remember you are allergic to penicillin. Call emergency (108 / 112) or your doctor immediately if you have chest pain, shortness of breath, or unusual bruising.',
       insuranceAuditText:
-        'Admission meets InterQual criteria for inpatient stay (Acute NSTEMI with elevated cardiac biomarkers, coronary revascularization via DES, CPT 92928). All diagnoses substantiated with diagnostic labs and catheterization documentation. High medical necessity compliance score (98%).',
+        'Admission meets NABH and PM-JAY / Cashless TPA criteria for inpatient stay (Acute NSTEMI with elevated cardiac biomarkers, coronary revascularization via DES, CPT 92928). All diagnoses substantiated with diagnostic labs and catheterization documentation under Ayushman Bharat package standards.',
       citations: [
         {
           claim: 'Acute NSTEMI diagnosis confirmed via troponin biomarker and catheterization.',
@@ -748,10 +769,11 @@ PATIENT: Robert Kowalski | MRN: MRN-489201 | ENCOUNTER: ENC-55018
     pages: [
       {
         pageNumber: 1,
-        rawText: `CENTRAL PATHOLOGY ACCREDITED LABORATORIES
-ORDERING PROVIDER: Dr. Gregory House, MD | CLINICAL INDICATION: Acute Renal Failure vs Hyperkalemic Crisis
-PATIENT: Eleanor Vance | MRN: MRN-489202 | DOB: 1974-11-29 | GENDER: Female
-SPECIMEN ID: LAB-2026-99104 | COLLECTION: 2026-09-22 07:45 UTC | RECEIVED: 08:00 UTC
+        rawText: `KOKILABEN DHIRUBHAI AMBANI HOSPITAL & MEDICAL RESEARCH INSTITUTE, MUMBAI
+CENTRAL NABL-ACCREDITED DIAGNOSTIC LABORATORIES • ABDM COMPLIANT
+ORDERING CONSULTANT: Dr. Vikramaditya Joshi, MD, DM (Nephrology) | INDICATION: Acute Renal Failure vs Hyperkalemic Crisis
+PATIENT: Sunita Patel | MRN: MRN-MUM-489202 | ABHA ID: 91-7723-4019-2184 | DOB: 1974-11-29 | GENDER: Female
+SPECIMEN ID: LAB-MUM-2026-99104 | COLLECTION: 2026-09-22 07:45 IST | RECEIVED: 08:00 IST
 
 COMPREHENSIVE METABOLIC & RENAL PROFILE:
 Test Name              Result      Units      Reference Range    Flag       LOINC Code
@@ -766,9 +788,9 @@ Chloride, Serum        98          mmol/L     96 - 106           NORMAL     2075
 Anion Gap              17          mmol/L     4 - 12             HIGH       1863-0
 
 LABORATORY TECHNOLOGIST NOTE:
-Critical Value Alert: Serum Potassium 6.2 mmol/L read back and confirmed by telephone to Inpatient Ward Nurse at 08:12 UTC. Specimen checked for hemolysis: hemolysis index < 10 (not hemolyzed; true physiological elevation). Suggest immediate ECG to assess for peaked T-waves or widened QRS complex.`,
+Critical Value Alert: Serum Potassium 6.2 mmol/L read back and confirmed by telephone to Inpatient Renal Telemetry Nurse at 08:12 IST. Specimen checked for hemolysis: hemolysis index < 10 (not hemolyzed; true physiological elevation). Suggest immediate 12-lead ECG to assess for peaked T-waves or widened QRS complex. Emergency Lokelma / Calcium Gluconate protocol initiated.`,
         ocrConfidence: 0.98,
-        pageHeader: 'Central Pathology Laboratory - Stat Critical Panel Page 1 of 1',
+        pageHeader: 'Kokilaben Hospital Mumbai - ABDM Stat Critical Renal Panel Page 1 of 1',
       },
     ],
     diagnoses: [
@@ -955,12 +977,13 @@ Critical Value Alert: Serum Potassium 6.2 mmol/L read back and confirmed by tele
     pages: [
       {
         pageNumber: 1,
-        rawText: `METROPOLITAN IMAGING CENTER - DEPARTMENT OF RADIOLOGY
-EXAMINATION: CT Chest with Intravenous Contrast (Omnipaque 350, 75 mL)
+        rawText: `MANIPAL HOSPITAL & AMRI HOSPITALS - DEPARTMENT OF RADIOLOGY & IMAGING, KOLKATA
+ABDM COMPLIANT DIAGNOSTIC RADIOLOGY REPORT
+EXAMINATION: High-Resolution CT Chest with Intravenous Contrast (Omnipaque 350, 75 mL)
 INDICATION: 67-year-old male with acute hypoxemic respiratory distress, fever 38.8C, evaluate for pulmonary embolism vs pneumonia.
-PATIENT: Marcus Brody | MRN: MRN-489203 | DOB: 1959-02-18
+PATIENT: Amitav Banerjee | MRN: MRN-KOL-489203 | ABHA ID: 91-3810-5928-1104 | DOB: 1959-02-18
 COMPARISON: Chest radiograph dated 2026-06-12.
-RADIOLOGIST: Dr. Aris Thorne, MD | SIGNED: 2026-09-25 16:30 UTC
+RADIOLOGIST: Dr. Rajeshwari Sengupta, MD, DNB (Radiodiagnosis) (NMC Reg #WB-49102) | SIGNED: 2026-09-25 16:30 IST
 
 FINDINGS:
 1. PULMONARY VASCULATURE: Adequate contrast opacification of the main, lobar, and segmental pulmonary arteries. NO evidence of central, lobar, or segmental pulmonary embolism.
@@ -973,7 +996,7 @@ IMPRESSION:
 2. Moderate upper lobe centrilobular emphysema.
 3. No pleural effusion or pneumothorax.`,
         ocrConfidence: 0.97,
-        pageHeader: 'Metropolitan Imaging Center - CT Chest Report Page 1 of 1',
+        pageHeader: 'Manipal Hospital Kolkata - ABDM Chest CT Report Page 1 of 1',
       },
     ],
     diagnoses: [
@@ -1093,9 +1116,9 @@ IMPRESSION:
 ];
 
 export const MOCK_DEPARTMENT_INFO: DepartmentInfo = {
-  name: 'Cardiovascular Medicine & Telemetry Inpatient Unit',
-  code: 'DEPT-CARDIO-4E',
-  headOfDepartment: 'Dr. Evelyn Reed, MD, FACC',
+  name: 'Department of Cardiology & Coronary Care Unit (CCU), AIIMS & Fortis Escorts Network',
+  code: 'AIIMS-CARD-CCU-4',
+  headOfDepartment: 'Dr. Arvind Swaminathan, MD, DM, FACC',
   totalBeds: 32,
   occupiedBeds: 28,
   attendingPhysicians: 4,
@@ -1109,13 +1132,13 @@ export const MOCK_APPOINTMENTS_TODAY: Appointment[] = [
   {
     id: 'APT-101',
     patientId: 'P-102945',
-    patientName: 'Robert Kowalski',
-    mrn: 'MRN-489201',
+    patientName: 'Rajesh Sharma',
+    mrn: 'MRN-DEL-489201',
     time: '08:30 AM',
     date: '2026-10-04',
-    department: 'Cardiovascular Medicine',
-    doctorName: 'Dr. Evelyn Reed, MD',
-    doctorRole: 'Attending Cardiologist',
+    department: 'Department of Cardiology & CCU',
+    doctorName: 'Dr. Arvind Swaminathan, MD, DM',
+    doctorRole: 'Senior Consultant Cardiologist',
     status: 'attended',
     type: 'Post-DES Follow-up',
     chiefComplaint: 'Post-stent 2-week review, DAPT adherence check, renal follow-up',
@@ -1124,12 +1147,12 @@ export const MOCK_APPOINTMENTS_TODAY: Appointment[] = [
   {
     id: 'APT-102',
     patientId: 'P-102946',
-    patientName: 'Eleanor Vance',
-    mrn: 'MRN-489202',
+    patientName: 'Sunita Patel',
+    mrn: 'MRN-MUM-489202',
     time: '09:15 AM',
     date: '2026-10-04',
     department: 'Nephrology & Renal Telemetry',
-    doctorName: 'Dr. Evelyn Reed, MD',
+    doctorName: 'Dr. Vikramaditya Joshi, MD, DM',
     doctorRole: 'Cardio-Renal Team Lead',
     status: 'attended',
     type: 'Critical Lab Review',
@@ -1139,13 +1162,13 @@ export const MOCK_APPOINTMENTS_TODAY: Appointment[] = [
   {
     id: 'APT-103',
     patientId: 'P-102947',
-    patientName: 'Marcus Brody',
-    mrn: 'MRN-489203',
+    patientName: 'Amitav Banerjee',
+    mrn: 'MRN-KOL-489203',
     time: '10:00 AM',
     date: '2026-10-04',
-    department: 'Cardiopulmonary Care',
-    doctorName: 'Dr. Evelyn Reed, MD',
-    doctorRole: 'Attending Physician',
+    department: 'Pulmonology & Respiratory Care',
+    doctorName: 'Dr. Rajeshwari Sengupta, MD, DNB',
+    doctorRole: 'Consultant Chest Physician',
     status: 'attended',
     type: 'Inpatient Round',
     chiefComplaint: 'Right lower lobe pneumonia, antibiotic day 3 response check',
@@ -1338,8 +1361,8 @@ export const MOCK_LAB_CLARIFICATIONS: LabClarification[] = [
     id: 'CLR-201',
     documentId: 'DOC-88212',
     patientId: 'P-102946',
-    patientName: 'Eleanor Vance',
-    mrn: 'MRN-489202',
+    patientName: 'Sunita Patel',
+    mrn: 'MRN-MUM-489202',
     testName: 'Potassium, Serum',
     loinc: '2823-3',
     value: 6.2,
@@ -1347,15 +1370,15 @@ export const MOCK_LAB_CLARIFICATIONS: LabClarification[] = [
     referenceRange: '3.5 - 5.1',
     urgency: 'critical',
     reason: 'Critical High value breached alert threshold (> 6.0 mmol/L). Requires immediate physician clinical order.',
-    technologistNote: 'Telephone read-back confirmed with telemetry charge nurse at 08:12 UTC. Hemolysis index < 10 (genuine elevation).',
+    technologistNote: 'Telephone read-back confirmed with telemetry charge nurse at 08:12 IST. Hemolysis index < 10 (genuine elevation).',
     doctorClarificationStatus: 'pending',
   },
   {
     id: 'CLR-202',
     documentId: 'DOC-88211',
     patientId: 'P-102945',
-    patientName: 'Robert Kowalski',
-    mrn: 'MRN-489201',
+    patientName: 'Rajesh Sharma',
+    mrn: 'MRN-DEL-489201',
     testName: 'Cardiac Troponin I',
     loinc: '49563-0',
     value: 0.08,
@@ -1367,14 +1390,14 @@ export const MOCK_LAB_CLARIFICATIONS: LabClarification[] = [
     doctorClarificationStatus: 'clarified',
     doctorAction: 'Approved for outpatient telemetry clearance',
     doctorNote: 'Biomarker cleared > 80% from peak. Clinically stable without chest pain. Cleared for discharge.',
-    clarifiedAt: '2026-09-18 10:30 UTC',
+    clarifiedAt: '2026-09-18 10:30 IST',
   },
   {
     id: 'CLR-203',
     documentId: 'DOC-88211',
     patientId: 'P-102945',
-    patientName: 'Robert Kowalski',
-    mrn: 'MRN-489201',
+    patientName: 'Rajesh Sharma',
+    mrn: 'MRN-DEL-489201',
     testName: 'Serum Creatinine with Lisinopril Therapy',
     loinc: '2160-0',
     value: 1.42,
@@ -1389,8 +1412,8 @@ export const MOCK_LAB_CLARIFICATIONS: LabClarification[] = [
     id: 'CLR-204',
     documentId: 'DOC-88212',
     patientId: 'P-102946',
-    patientName: 'Eleanor Vance',
-    mrn: 'MRN-489202',
+    patientName: 'Sunita Patel',
+    mrn: 'MRN-MUM-489202',
     testName: 'Estimated GFR (CKD-EPI)',
     loinc: '33914-3',
     value: 14,
@@ -1405,8 +1428,8 @@ export const MOCK_LAB_CLARIFICATIONS: LabClarification[] = [
     id: 'CLR-205',
     documentId: 'DOC-88211',
     patientId: 'P-102945',
-    patientName: 'Robert Kowalski',
-    mrn: 'MRN-489201',
+    patientName: 'Rajesh Sharma',
+    mrn: 'MRN-DEL-489201',
     testName: 'Hemoglobin A1c Glycemic Marker',
     loinc: '4548-4',
     value: 8.9,
@@ -1418,7 +1441,7 @@ export const MOCK_LAB_CLARIFICATIONS: LabClarification[] = [
     doctorClarificationStatus: 'clarified',
     doctorAction: 'Endocrinology outpatient referral placed',
     doctorNote: 'Metformin optimized at 500mg BID; outpatient diabetes clinic visit booked for 3 weeks.',
-    clarifiedAt: '2026-09-18 11:15 UTC',
+    clarifiedAt: '2026-09-18 11:15 IST',
   },
 ];
 
@@ -1536,20 +1559,20 @@ export const MOCK_CITIZEN_MEDICINES: Record<string, PatientMedicine[]> = {
   'P-102945': [
     {
       id: 'PMED-1',
-      name: 'Plavix',
-      genericName: 'Clopidogrel Bisulfate 75 mg',
+      name: 'Deplatt / Clopilet (Plavix)',
+      genericName: 'Clopidogrel Bisulfate 75 mg (Sun Pharma / Torrent)',
       dose: '75 mg Tablet',
       frequency: 'Once Daily',
       schedule: 'Every morning at 08:00 AM with water',
       route: 'Oral',
       indication: 'Stent Protection (Dual Antiplatelet)',
-      instructions: 'CRITICAL: Do NOT stop or skip this medication without contacting Dr. Reed. Protects your new stent from acute thrombosis.',
+      instructions: 'CRITICAL: Do NOT stop or skip this medication without contacting Dr. Arvind Swaminathan. Protects your new stent from acute thrombosis.',
       refillStatus: 'Active',
       refillsLeft: 11,
       startDate: '2026-09-15',
       dosageStatus: 'Active - Current Dose',
       status: 'active',
-      prescribedBy: 'Dr. Evelyn Reed, MD (Cardiology)',
+      prescribedBy: 'Dr. Arvind Swaminathan, MD, DM (Cardiology)',
       duration: '19 days (Mandatory 12-Month Course)',
       doseHistory: [
         {
@@ -1568,9 +1591,9 @@ export const MOCK_CITIZEN_MEDICINES: Record<string, PatientMedicine[]> = {
     },
     {
       id: 'PMED-2',
-      name: 'Bayer Aspirin (Low Dose)',
-      genericName: 'Aspirin Delayed Release 81 mg',
-      dose: '81 mg Tablet',
+      name: 'Ecosprin 75',
+      genericName: 'Enteric-Coated Aspirin 75 mg (USV Ltd)',
+      dose: '75 mg Tablet',
       frequency: 'Once Daily',
       schedule: 'Every morning with breakfast',
       route: 'Oral',
@@ -1581,12 +1604,12 @@ export const MOCK_CITIZEN_MEDICINES: Record<string, PatientMedicine[]> = {
       startDate: '2024-04-10',
       dosageStatus: 'Active - Current Dose',
       status: 'active',
-      prescribedBy: 'Dr. Marcus Brody, MD (Internal Medicine)',
+      prescribedBy: 'Dr. Arvind Swaminathan, MD, DM',
       duration: '2.5 years (Lifelong ongoing)',
       doseHistory: [
         {
           date: '2024-04-10',
-          dose: '81 mg daily',
+          dose: '75 mg daily',
           changeType: 'Initiated',
           note: 'Primary cardiovascular disease risk mitigation.',
         },
@@ -1594,32 +1617,32 @@ export const MOCK_CITIZEN_MEDICINES: Record<string, PatientMedicine[]> = {
           date: '2026-09-15',
           dose: '325 mg chewed',
           changeType: 'Adjusted',
-          note: 'Acute ED loading dose during STEMI presentation.',
+          note: 'Acute emergency loading dose during NSTEMI presentation.',
         },
         {
           date: '2026-09-16',
-          dose: '81 mg daily',
+          dose: '75 mg daily',
           changeType: 'Verified',
-          note: 'Resumed chronic enteric-coated low-dose maintenance with Plavix.',
+          note: 'Resumed chronic enteric-coated low-dose maintenance with Deplatt.',
         },
       ],
     },
     {
       id: 'PMED-3',
-      name: 'Lipitor',
-      genericName: 'Atorvastatin Calcium 40 mg',
+      name: 'Atorva 40 / Storvas',
+      genericName: 'Atorvastatin Calcium 40 mg (Zydus / Sun Pharma)',
       dose: '40 mg Tablet',
       frequency: 'Once Daily',
       schedule: 'Every evening at bedtime (09:00 PM)',
       route: 'Oral',
       indication: 'High-Intensity Lipid Lowering & Plaque Stabilization',
-      instructions: 'Lowers LDL cholesterol and stabilizes arterial endothelium.',
+      instructions: 'Lowers LDL cholesterol and stabilizes coronary artery endothelium.',
       refillStatus: 'Active',
       refillsLeft: 3,
       startDate: '2025-01-20',
       dosageStatus: 'Titrated / Increased',
       status: 'adjusted',
-      prescribedBy: 'Dr. Evelyn Reed, MD (Cardiology)',
+      prescribedBy: 'Dr. Arvind Swaminathan, MD, DM (Cardiology)',
       duration: '1.8 years (Titrated post-event)',
       doseHistory: [
         {
@@ -1644,9 +1667,9 @@ export const MOCK_CITIZEN_MEDICINES: Record<string, PatientMedicine[]> = {
     },
     {
       id: 'PMED-4',
-      name: 'Prinivil / Zestril',
-      genericName: 'Lisinopril 20 mg',
-      dose: '20 mg Tablet',
+      name: 'Telma 40 / Listril',
+      genericName: 'Telmisartan 40 mg / Lisinopril (Glenmark / Torrent)',
+      dose: '40 mg Tablet',
       frequency: 'Once Daily',
       schedule: 'Every morning at 08:00 AM',
       route: 'Oral',
@@ -1657,24 +1680,24 @@ export const MOCK_CITIZEN_MEDICINES: Record<string, PatientMedicine[]> = {
       startDate: '2025-06-14',
       dosageStatus: 'Active - Current Dose',
       status: 'active',
-      prescribedBy: 'Dr. Marcus Brody, MD',
+      prescribedBy: 'Dr. Arvind Swaminathan, MD, DM',
       duration: '15 months (Stable maintenance)',
       doseHistory: [
         {
           date: '2025-06-14',
-          dose: '10 mg daily',
+          dose: '20 mg daily',
           changeType: 'Initiated',
           note: 'Essential stage 1 hypertension treatment.',
         },
         {
           date: '2025-11-03',
-          dose: '20 mg daily',
+          dose: '40 mg daily',
           changeType: 'Titrated',
-          note: 'Dose doubled due to systolic BP readings consistently > 142 mmHg.',
+          note: 'Dose optimized due to systolic BP readings consistently > 140 mmHg.',
         },
         {
           date: '2026-09-18',
-          dose: '20 mg daily',
+          dose: '40 mg daily',
           changeType: 'Verified',
           note: 'Serum creatinine verified stable (1.4 mg/dL); cleared for continued therapy.',
         },
@@ -1682,20 +1705,20 @@ export const MOCK_CITIZEN_MEDICINES: Record<string, PatientMedicine[]> = {
     },
     {
       id: 'PMED-5',
-      name: 'Glucophage',
-      genericName: 'Metformin Hydrochloride 500 mg',
-      dose: '500 mg Tablet',
+      name: 'Glycomet 500 SR',
+      genericName: 'Metformin Hydrochloride 500 mg Sustained Release (USV Ltd)',
+      dose: '500 mg SR Tablet',
       frequency: 'Twice Daily (BID)',
       schedule: 'With breakfast (08:00 AM) and dinner (07:00 PM)',
       route: 'Oral',
       indication: 'Type 2 Diabetes Glycemic Control',
-      instructions: 'Always take with meals. Refill is due within 7 days — please contact pharmacy.',
+      instructions: 'Always take with meals. Refill is due within 7 days via Jan Aushadhi / hospital pharmacy.',
       refillStatus: 'Refill Due',
       refillsLeft: 1,
       startDate: '2025-09-02',
       dosageStatus: 'Active - Current Dose',
       status: 'active',
-      prescribedBy: 'Dr. Marcus Brody, MD',
+      prescribedBy: 'Dr. Arvind Swaminathan, MD, DM',
       duration: '13 months',
       doseHistory: [
         {
@@ -1714,25 +1737,25 @@ export const MOCK_CITIZEN_MEDICINES: Record<string, PatientMedicine[]> = {
     },
     {
       id: 'PMED-6',
-      name: 'Nitrostat',
-      genericName: 'Nitroglycerin Sublingual 0.4 mg',
-      dose: '0.4 mg Sublingual Tablet',
+      name: 'Sorbitrate 5mg / Nitrolingual',
+      genericName: 'Isosorbide Dinitrate 5 mg Sublingual (Abbott India)',
+      dose: '5 mg Sublingual Tablet',
       frequency: 'As Needed (PRN)',
-      schedule: 'Under tongue for sudden chest pain episode',
+      schedule: 'Under tongue for sudden chest discomfort',
       route: 'Sublingual',
       indication: 'Emergency Acute Angina Relief',
-      instructions: 'Dissolve 1 tablet under tongue every 5 mins up to 3 times. If pain persists after 5 mins, call 911 immediately.',
+      instructions: 'Dissolve 1 tablet under tongue for sudden chest pain. If pain persists after 5 mins, dial 108 / 112 immediately.',
       refillStatus: 'Active',
       refillsLeft: 2,
       startDate: '2026-09-18',
       dosageStatus: 'As Needed (PRN)',
       status: 'prn',
-      prescribedBy: 'Dr. Evelyn Reed, MD',
-      duration: '16 days (Rescue standby)',
+      prescribedBy: 'Dr. Arvind Swaminathan, MD, DM',
+      duration: '16 days (Emergency standby)',
       doseHistory: [
         {
           date: '2026-09-18',
-          dose: '0.4 mg SL PRN',
+          dose: '5 mg SL PRN',
           changeType: 'Initiated',
           note: 'Emergency rescue vasodilator provided upon hospital discharge.',
         },
@@ -1834,12 +1857,12 @@ export const MOCK_AUDIT_LOGS: AuditEvent[] = [
     id: 'AUD-901',
     timestamp: '2026-09-18T14:30:15Z',
     userId: 'USR-DOC-101',
-    userName: 'Dr. Evelyn Reed, MD',
+    userName: 'Dr. Arvind Swaminathan, MD, DM',
     userRole: 'DOCTOR',
     action: 'DOCUMENT_UPLOAD',
     documentId: 'DOC-88211',
     patientId: 'P-102945',
-    details: 'Ingested Discharge Summary (PDF 1.42 MB), SHA-256 verified, TLS 1.3 encrypted transfer.',
+    details: 'Ingested Discharge Summary (PDF 1.42 MB), ABDM linked, SHA-256 verified, TLS 1.3 encrypted transfer.',
     clientIp: '10.240.12.84',
     modelVersion: 'doc-ai-ocr-v3.4',
   },
@@ -1860,12 +1883,12 @@ export const MOCK_AUDIT_LOGS: AuditEvent[] = [
     id: 'AUD-903',
     timestamp: '2026-09-18T15:10:02Z',
     userId: 'USR-DOC-101',
-    userName: 'Dr. Evelyn Reed, MD',
+    userName: 'Dr. Arvind Swaminathan, MD, DM',
     userRole: 'DOCTOR',
     action: 'HUMAN_REVIEW_APPROVE',
     documentId: 'DOC-88211',
     patientId: 'P-102945',
-    details: 'Approved principal diagnosis NSTEMI (I21.4) and signed off DAPT medication regimen.',
+    details: 'Approved principal diagnosis NSTEMI (I21.4) and signed off DAPT medication regimen under NMC guidelines.',
     clientIp: '10.240.12.84',
   },
   {

@@ -43,12 +43,13 @@ export const UploadModal: React.FC<UploadModalProps> = ({
   // Preset sample clinical documents for instant evaluation
   const handleLoadSample = (sampleType: 'lab' | 'rx' | 'cardio_consult') => {
     if (sampleType === 'lab') {
-      setDocTitle('Emergency Stat Arterial Blood Gas & Electrolyte Panel');
+      setDocTitle('AIIMS & Escorts Heart Centre - Stat ABG & Critical Electrolytes');
       setDocType('laboratory_report');
-      setDepartment('Pathology & Critical Care');
-      setPastedText(`METROPOLITAN CRITICAL CARE - STAT ABG & BIOCHEMISTRY
-PATIENT: ${patient.name} | MRN: ${patient.mrn} | ENCOUNTER: ENC-55102
-SPECIMEN: Arterial Blood | COLLECTED: 2026-10-04 14:15 UTC
+      setDepartment('Central Diagnostic Pathology (NABL Accredited)');
+      setPastedText(`ALL INDIA INSTITUTE OF MEDICAL SCIENCES & ESCORTS HEART CENTRE
+CENTRAL NABL-ACCREDITED EMERGENCY BIOCHEMISTRY LAB (ISO 15189:2022)
+PATIENT: ${patient.name} | MRN: ${patient.mrn} | ABHA: ${patient.abhaId || '91-4821-3901-8842'} | ENC: ENC-55102
+SPECIMEN: Arterial Blood | COLLECTED: 2026-10-04 14:15 IST | RECEIVED: 14:28 IST
 
 RESULTS:
 pH: 7.31 [LOINC: 2744-1] (LOW, Ref: 7.35 - 7.45)
@@ -63,37 +64,38 @@ DIAGNOSIS: Acute Lactic Acidosis secondary to tissue hypoperfusion.
 ALLERGIES: Penicillin (Severe Anaphylaxis).
 PERTINENT NEGATIVE: Patient has NO signs of active overt hemorrhage.`);
     } else if (sampleType === 'rx') {
-      setDocTitle('Outpatient Pharmacotherapy Order & Refill Authorization');
+      setDocTitle('Outpatient Pharmacotherapy Prescription (CDSCO Schedule H)');
       setDocType('prescription');
-      setDepartment('Outpatient Pharmacy');
-      setPastedText(`OUTPATIENT CLINICAL PHARMACY DISPENSING ORDER
-PATIENT: ${patient.name} | DOB: ${patient.dob} | MRN: ${patient.mrn}
-PROVIDER: Dr. Evelyn Reed, MD | NPI: 1982736410
+      setDepartment('Hospital Pharmacy & Jan Aushadhi Dispensing');
+      setPastedText(`CARDIOLOGY & METABOLIC OUTPATIENT PRESCRIPTION
+PATIENT: ${patient.name} | DOB: ${patient.dob} | MRN: ${patient.mrn} | ABHA: ${patient.abhaAddress || 'rajesh.sharma@abdm'}
+PRESCRIBER: Dr. Arvind Swaminathan, MD, DM | NMC Reg #MCI-28491
 
-MEDICATION ORDERS:
-1. Rosuvastatin Calcium 20 mg PO QD (at bedtime) [RxNorm: 308416] - Dispense: 90 tablets, Refills: 3
-2. Empagliflozin (Jardiance) 10 mg PO QD (every morning) [RxNorm: 1545653] - Dispense: 30 tablets
-3. Lisinopril 20 mg PO QD (every morning) [RxNorm: 314076] - Dispense: 90 tablets
-4. Aspirin 81 mg PO QD [RxNorm: 243670] - Dispense: 90 tablets
+MEDICATION ORDERS (GENERIC & BRAND):
+1. Ecosprin 75 (Aspirin Gastro-resistant) 75 mg PO OD (every morning after food) [RxNorm: 243670] - Dispense: 90 tablets
+2. Deplatt / Clopilet (Clopidogrel) 75 mg PO OD (every morning) [RxNorm: 309362] - Dispense: 90 tablets
+3. Atorva 40 (Atorvastatin Calcium) 40 mg PO QHS (at bedtime) [RxNorm: 259255] - Dispense: 90 tablets
+4. Telma 40 (Telmisartan) 40 mg PO OD (every morning) [RxNorm: 314076] - Dispense: 90 tablets
+5. Glycomet 500 SR (Metformin) 500 mg PO BID with meals [RxNorm: 860975] - Dispense: 60 tablets
 
-ALLERGIES: Penicillin (Anaphylaxis).
-SPECIAL INSTRUCTION: Hold Empagliflozin prior to any elective surgery. Monitor eGFR.`);
+ALLERGIES: Penicillin (Severe Anaphylaxis - Absolute Contraindication).
+SPECIAL INSTRUCTION: Strict DAPT adherence for 12 months for coronary stent security. Emergency Helpline: 108 / 112.`);
     } else {
       setDocTitle('Cardiovascular Consultation & Catheterization Follow-up Note');
       setDocType('consultation_note');
-      setDepartment('Cardiology');
-      setPastedText(`CARDIOLOGY CONSULTATION PROGRESS NOTE
-PATIENT: ${patient.name} | MRN: ${patient.mrn} | ENCOUNTER: ENC-55104
-CONSULTANT: Dr. Evelyn Reed, MD | DATE: 2026-10-04
+      setDepartment('Cardiology & CCU');
+      setPastedText(`CARDIOLOGY CONSULTATION & POST-PCI CLINICAL PROGRESS NOTE
+PATIENT: ${patient.name} | MRN: ${patient.mrn} | ABHA: ${patient.abhaId || '91-4821-3901-8842'} | ENCOUNTER: ENC-55104
+CONSULTANT: Dr. Arvind Swaminathan, MD, DM, FACC (NMC Reg #MCI-28491) | DATE: 2026-10-04
 
 HISTORY OF PRESENT ILLNESS:
-Patient seen in cardiology follow-up 2 weeks post-DES placement to mid-LAD. Reports excellent functional recovery. Ambulating 30 minutes daily without chest tightness or shortness of breath.
+Patient seen in cardiology OPD follow-up 2 weeks post-DES placement to mid-LAD at Fortis Escorts & AIIMS network. Reports excellent functional recovery. Ambulating 30 minutes daily without chest tightness or shortness of breath.
 
 CURRENT MEDICATIONS:
-- Aspirin 81 mg daily
-- Clopidogrel 75 mg daily (DAPT compliant)
-- Atorvastatin 40 mg QHS
-- Metformin 500 mg BID
+- Ecosprin 75 mg daily
+- Clopilet / Deplatt 75 mg daily (DAPT compliant)
+- Atorva 40 mg QHS
+- Glycomet 500 SR BID
 
 PHYSICAL EXAM:
 BP 124/76 mmHg, HR 68 bpm regular, SpO2 99% room air.
@@ -104,7 +106,7 @@ Extremities: No pedal edema. Right femoral puncture site well-healed without hem
 IMPRESSION & PLAN:
 1. Stable post-NSTEMI status post mid-LAD DES.
 2. Continue Dual Antiplatelet Therapy (DAPT) for 12 months minimum.
-3. Schedule treadmill cardiac stress test in 6 months.`);
+3. Outpatient cardiac rehabilitation enrolled under Ayushman Bharat wellness center.`);
     }
   };
 
@@ -482,7 +484,7 @@ IMPRESSION & PLAN:
           <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>TLS 1.3 In-Flight • At-Rest AES-256 Envelope Encryption • HIPAA Audited</span>
+              <span>TLS 1.3 In-Flight • At-Rest AES-256 Envelope Encryption • DPDP Act &amp; ABDM Audited</span>
             </div>
             <span className="font-mono text-teal-400">Gemini-3.8-Flash Ready</span>
           </div>

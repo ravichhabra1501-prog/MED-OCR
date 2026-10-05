@@ -76,31 +76,35 @@ export default function App() {
 
   // Longitudinal Doctor Notes per Patient (persists across document views)
   const [patientLongitudinalNotes, setPatientLongitudinalNotes] = useState<Record<string, string>>({
-    'P-102945': `[Longitudinal Clinical Progress Narrative - Dr. Evelyn Reed, MD]
-Active Patient: Robert Kowalski (MRN: MRN-88219) • Room 402B Cardiology Inpatient
-Primary Pathology: Acute Inferior Wall STEMI s/p emergent Drug-Eluting Stent (DES) to RCA.
+    'P-102945': `[Longitudinal Clinical Progress Narrative - Dr. Arvind Swaminathan, MD, DM]
+Active Patient: Rajesh Sharma (MRN: MRN-DEL-489201 | ABHA: 91-4821-3901-8842) • CCU Bed 402B
+Hospital: Fortis Escorts Heart Institute & AIIMS Cardiac Care Network, New Delhi
+Primary Pathology: Acute NSTEMI s/p emergent Drug-Eluting Stent (DES, Xience 3.0x18mm) to mid-LAD.
 
 [Clinical Trajectory & Inpatient Progress]
-Post-percutaneous coronary intervention (PCI) day 3. Hemodynamically stable, pain-free without recurrent angina or dyspnea on exertion. Troponin-I has peaked at 18.4 ng/mL and is down-trending as expected (currently 4.2 ng/mL). Left ventricular systolic function preserved with LVEF 52% on bedside transthoracic echocardiogram.
+Post-percutaneous coronary intervention (PCI) day 3. Hemodynamically compensated, chest pain-free without recurrent angina, palpitations, or orthopnea. Peak troponin I has cleared from 0.42 ng/mL to 0.08 ng/mL. Bedside 2D echocardiogram confirms preserved LVEF at 52% with mild hypokinesia of the anterior septum.
 
-[Cross-Document Reconciliation & Discharge Regimen]
-1. Dual Antiplatelet Therapy (DAPT): Aspirin 81mg PO daily + Ticagrelor 90mg PO BID for a mandatory 12-month duration.
-2. Lipid optimization: High-intensity Atorvastatin 80mg QHS.
-3. Neurohormonal blockade: Metoprolol Tartrate 25mg PO BID, Lisinopril 5mg PO daily.
-4. Referral to Cardiac Rehabilitation Phase II outpatient program.
-5. Inpatient discharge approved for tomorrow morning pending final telemetry check.`,
-    'P-203811': `[Longitudinal Clinical Progress Narrative - Dr. Marcus Brody, MD]
-Active Patient: Eleanor Vance (MRN: MRN-99104)
-Primary Pathology: Chronic Obstructive Pulmonary Disease (COPD) with infectious acute exacerbation.
+[Medication Reconciliation & Discharge Regimen]
+1. Dual Antiplatelet Therapy (DAPT): Ecosprin 75mg PO daily + Deplatt / Clopilet 75mg PO daily (Mandatory 12-month course).
+2. Lipid optimization: Atorva 40mg PO QHS (target LDL < 55 mg/dL).
+3. Blood pressure / Cardioprotection: Telma 40mg PO daily.
+4. Glycemic management: Glycomet 500mg SR PO BID with meals.
+5. Emergency rescue standby: Sorbitrate 5mg SL PRN for sudden chest pain (Emergency Ambulance: 108 / 112).
+6. Outpatient cardiac rehabilitation referral initiated under Ayushman Bharat wellness center. Discharge approved.`,
+    'P-102946': `[Longitudinal Clinical Progress Narrative - Dr. Vikramaditya Joshi, MD, DM]
+Active Patient: Sunita Patel (MRN: MRN-MUM-489202 | ABHA: 91-7723-4019-2184)
+Hospital: Kokilaben Dhirubhai Ambani Hospital & Medical Research Institute, Mumbai
+Primary Pathology: Chronic Kidney Disease Stage 4 with Severe Hyperkalemic Crisis (K+ 6.2 mmol/L).
 
-[Clinical Trajectory]
-Completed 5-day course of oral Azithromycin and Prednisone taper. Wheezing significantly improved with clear lung bases bilaterally. Resting SpO2 is 94% on room air. Inhaler adherence technique reviewed with patient.`,
-    'P-304922': `[Longitudinal Clinical Progress Narrative - Dr. Aris Thorne, MD]
-Active Patient: Marcus Brody (MRN: MRN-77341)
-Primary Pathology: Poorly controlled Type 2 Diabetes Mellitus with early distal sensory neuropathy.
+[Clinical Trajectory & Renal Protocol]
+Telemetry continuous monitoring active. 12-lead ECG confirmed no PR prolongation or QRS widening. Administered Lokelma (Sodium Zirconium Cyclosilicate) 10g TID suspension alongside 10% Calcium Gluconate IV membrane stabilization. Paused Losartan therapy temporarily. Repeat stat potassium and ABG ordered for morning rounds.`,
+    'P-102947': `[Longitudinal Clinical Progress Narrative - Dr. Rajeshwari Sengupta, MD, DNB]
+Active Patient: Amitav Banerjee (MRN: MRN-KOL-489203 | ABHA: 91-3810-5928-1104)
+Hospital: Manipal Hospital & AMRI Respiratory Center, Salt Lake, Kolkata
+Primary Pathology: COPD with Acute Exacerbation and Right Lower Lobe Bacterial Lobar Pneumonia.
 
 [Longitudinal Management Plan]
-HbA1c elevated at 9.2%. Discontinued sulfonylurea; initiated GLP-1 receptor agonist (Semaglutide 0.5mg weekly SQ) for combined glycemic control and cardiorenal risk reduction. Referred to diabetic nutrition and ophthalmology retinal screening.`
+HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute pulmonary embolism safely ruled out on contrast CT. Completed initial IV Ceftriaxone; stepped down to oral Augmentin 625 Duo BID and Budecort/Formoterol inhaler. SpO2 stable at 95% on room air. Pulmonary rehab and spirometry follow-up in 2 weeks.`
   });
 
   const handleSaveDoctorNotes = (patientId: string, notes: string) => {
@@ -169,6 +173,29 @@ HbA1c elevated at 9.2%. Discontinued sulfonylurea; initiated GLP-1 receptor agon
       setActiveDocId(patDoc.id);
     }
     logAuditEvent('DOCUMENT_VIEW', `Accessed patient chart for ${patient.name} (${patient.mrn}).`);
+  };
+
+  const handleUpdatePatient = (updatedPatient: Patient) => {
+    setCurrentPatient(updatedPatient);
+    setAllPatients((prev) =>
+      prev.map((p) => (p.id === updatedPatient.id ? updatedPatient : p))
+    );
+    setDocuments((prev) =>
+      prev.map((doc) => {
+        if (doc.id === activeDocId || doc.patientId === updatedPatient.id) {
+          return {
+            ...doc,
+            patientId: updatedPatient.id,
+          };
+        }
+        return doc;
+      })
+    );
+    logAuditEvent(
+      'ENTITY_EXTRACTION',
+      `Updated patient demographics on report: ${updatedPatient.name} (MRN: ${updatedPatient.mrn} | ABHA: ${updatedPatient.abhaId || 'N/A'}).`,
+      activeDocId
+    );
   };
 
   const handleLoginAsCitizen = (patient: Patient, userProfile: UserProfile) => {
@@ -383,7 +410,7 @@ HbA1c elevated at 9.2%. Discontinued sulfonylurea; initiated GLP-1 receptor agon
       {portalMode === 'analyzer' && (
         <div className="flex-1 flex flex-col">
           {/* Back to Portal Bar */}
-          <div className="bg-slate-900 border-b border-slate-800 px-4 sm:px-6 py-2 flex items-center justify-between text-xs">
+          <div className="bg-slate-900 border-b border-slate-800 px-4 sm:px-6 py-2 flex items-center justify-between text-xs print:hidden no-print">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setPortalMode(currentUser.role === 'PATIENT' ? 'citizen' : 'doctor')}
@@ -406,7 +433,7 @@ HbA1c elevated at 9.2%. Discontinued sulfonylurea; initiated GLP-1 receptor agon
           </div>
 
           {/* Document Selector Navigation Sub-Bar */}
-          <div className="bg-slate-900/90 border-b border-slate-800 px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 overflow-x-auto scrollbar-none">
+          <div className="bg-slate-900/90 border-b border-slate-800 px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 overflow-x-auto scrollbar-none print:hidden no-print">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">
                 Patient Documents:
@@ -465,17 +492,20 @@ HbA1c elevated at 9.2%. Discontinued sulfonylurea; initiated GLP-1 receptor agon
           {/* Main Split-Screen Clinical Workspace */}
           <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
             {/* Left: Interactive Document & OCR Bounding Box Viewer (7 cols) */}
-            <div className="lg:col-span-7 h-[680px] lg:h-auto border-b lg:border-b-0">
+            <div className="lg:col-span-7 h-[680px] lg:h-auto border-b lg:border-b-0 print:col-span-12 print:h-auto print:border-none">
               <DocumentViewer
                 document={activeDocument}
                 selectedEntityId={selectedEntityId}
                 onSelectEntity={(id) => setSelectedEntityId(id)}
                 userRole={currentUser.role}
+                patient={currentPatient}
+                onUpdatePatient={handleUpdatePatient}
+                allPatients={allPatients}
               />
             </div>
 
             {/* Right: Structured Clinical Entity Inspector (5 cols) */}
-            <div className="lg:col-span-5 h-[680px] lg:h-auto">
+            <div className="lg:col-span-5 h-[680px] lg:h-auto print:hidden">
               <EntityInspector
                 document={activeDocument}
                 selectedEntityId={selectedEntityId}
@@ -492,11 +522,13 @@ HbA1c elevated at 9.2%. Discontinued sulfonylurea; initiated GLP-1 receptor agon
           </main>
 
           {/* Bottom: Grounded Role-Tailored Summaries & Citations */}
-          <SummaryPanel
-            document={activeDocument}
-            userRole={currentUser.role}
-            onCitationClick={handleCitationClick}
-          />
+          <div className="print:hidden no-print">
+            <SummaryPanel
+              document={activeDocument}
+              userRole={currentUser.role}
+              onCitationClick={handleCitationClick}
+            />
+          </div>
         </div>
       )}
 

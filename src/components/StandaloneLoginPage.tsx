@@ -59,14 +59,16 @@ export const StandaloneLoginPage: React.FC<StandaloneLoginPageProps> = ({
                 <span className="font-bold text-lg text-white tracking-tight">
                   MediDoc <span className="text-teal-400 font-mono text-xs px-1.5 py-0.5 rounded bg-teal-950 border border-teal-800">AI</span>
                 </span>
-                <span className="text-xs text-slate-400 hidden sm:inline">• Hospital & Document Intelligence</span>
+                <span className="text-xs font-bold text-orange-400 bg-orange-950/80 px-2 py-0.5 rounded-full border border-orange-800/80 hidden sm:inline">
+                  🇮🇳 Ayushman Bharat Digital Mission (ABDM)
+                </span>
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span className="font-medium">HIPAA Certified & TLS 1.3 Encrypted</span>
+            <span className="font-medium">NABH & DISHA / DPDPA 2023 Compliant</span>
           </div>
         </div>
       </header>
@@ -76,13 +78,13 @@ export const StandaloneLoginPage: React.FC<StandaloneLoginPageProps> = ({
         {/* Title Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
           <span className="text-xs font-semibold uppercase tracking-widest text-teal-400 px-3 py-1 rounded-full bg-teal-950/80 border border-teal-800">
-            Institutional Healthcare Portal
+            National Health Authority (NHA) • Institutional Portal
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Select Your Access Portal
           </h1>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Please choose whether you are logging in as a <strong className="text-white">Citizen / Patient</strong> to access your personal health reports, or as a <strong className="text-white">Healthcare Doctor</strong> to access your clinical workstation.
+            Please choose whether you are logging in as a <strong className="text-white">Citizen / Patient</strong> via your Ayushman Bharat Health Account (ABHA), or as an authorized <strong className="text-white">Healthcare Professional (HPR)</strong> to enter the clinical workstation.
           </p>
         </div>
 
@@ -109,7 +111,7 @@ export const StandaloneLoginPage: React.FC<StandaloneLoginPageProps> = ({
                     : 'bg-slate-800 text-slate-400 border-slate-700'
                 }`}
               >
-                Citizen Access
+                ABHA Citizen Access
               </span>
             </div>
 
@@ -118,33 +120,33 @@ export const StandaloneLoginPage: React.FC<StandaloneLoginPageProps> = ({
                 <span>Citizen / Patient Portal</span>
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Log in to review your personal medical records, clinical diagnoses with educational images, official hospital discharge summaries, daily medicine schedule, and upcoming doctor appointments.
+                Log in with your Ayushman Bharat Health Account (ABHA) to review personal health records, discharge summaries from AIIMS / Apollo network, NABL lab reports, and medication timelines.
               </p>
 
               {/* Feature Checklist */}
               <div className="space-y-2 py-2 text-xs text-slate-300">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
-                  <span>Clinical Diagnoses with Medical Anatomy & CT Images</span>
+                  <span>Verified 14-Digit ABHA Health Account Integration</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
-                  <span>Interactive Hospital Discharge & Laboratory Reports</span>
+                  <span>Clinical Diagnoses with Medical Anatomy & CT Imaging</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
-                  <span>Reconciled Daily Prescriptions & Refill Reminders</span>
+                  <span>Hospital Discharge Summaries & NABL Diagnostic Reports</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
-                  <span>Ask AI Assistant About Your Reports</span>
+                  <span>Visual Medication Timeline & Refill Reminders</span>
                 </div>
               </div>
 
               {/* Patient Identity Selector */}
               <div className="pt-3 border-t border-slate-800">
                 <label className="block text-[11px] font-semibold text-slate-400 mb-2">
-                  Select Demo Citizen Identity:
+                  Select Demo Citizen Identity (ABHA Verified):
                 </label>
                 <div className="space-y-1.5">
                   {MOCK_PATIENTS.map((p) => (
@@ -168,7 +170,10 @@ export const StandaloneLoginPage: React.FC<StandaloneLoginPageProps> = ({
                         </div>
                         <div>
                           <strong className="text-white text-xs">{p.name}</strong>
-                          <span className="text-[10px] text-slate-400 font-mono ml-2">({p.mrn})</span>
+                          <span className="text-[10px] text-teal-400 font-mono ml-2">
+                            {p.abhaAddress || p.mrn}
+                          </span>
+                          <span className="text-[10px] text-slate-400 ml-1.5">• {p.city || 'India'}</span>
                         </div>
                       </div>
                       <ChevronRight className="w-3.5 h-3.5 text-slate-500" />

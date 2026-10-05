@@ -77,13 +77,13 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
             </div>
             <div>
               <h2 className="text-sm font-bold text-slate-100 flex items-center gap-2">
-                <span>Tamper-Evident HIPAA & Clinical Audit Trail</span>
+                <span>Tamper-Evident DPDP Act &amp; ABDM Clinical Audit Trail</span>
                 <span className="font-mono text-teal-400 text-xs px-2 py-0.5 rounded bg-teal-950 border border-teal-800">
                   {filteredLogs.length} Events Logged
                 </span>
               </h2>
               <p className="text-[11px] text-slate-400">
-                Immutable audit chain • Role-based action attribution • Security & break-glass logging
+                Immutable audit chain • Role-based action attribution • Security &amp; break-glass emergency logging
               </p>
             </div>
           </div>
@@ -212,7 +212,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
         <div className="px-6 py-3 border-t border-slate-800 bg-slate-850 flex items-center justify-between text-xs text-slate-400">
           <div className="flex items-center gap-2 text-[11px]">
             <Shield className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Cryptographically sealed record storage in accordance with HIPAA § 164.312(b)</span>
+            <span>Cryptographically sealed record storage in accordance with DPDP Act 2023 &amp; ABDM Health Data Governance Policy</span>
           </div>
           <button
             onClick={onClose}

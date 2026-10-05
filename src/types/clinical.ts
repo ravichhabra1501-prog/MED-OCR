@@ -222,6 +222,12 @@ export interface Patient {
   id: string;
   name: string;
   mrn: string;
+  abhaId?: string; // 14-digit Ayushman Bharat Health Account (e.g. 91-4821-3901-8842)
+  abhaAddress?: string; // e.g. rajesh.sharma@abdm
+  city?: string;
+  hospitalName?: string;
+  insuranceScheme?: string; // e.g. PM-JAY Ayushman Bharat / CGHS / Cashless TPA
+  phone?: string; // e.g. +91 98101 23456
   dob: string;
   gender: 'Male' | 'Female' | 'Other';
   bloodType: string;
@@ -233,6 +239,7 @@ export interface Patient {
     date: string;
     department: string;
     type: string;
+    hospital?: string;
   }[];
 }
 

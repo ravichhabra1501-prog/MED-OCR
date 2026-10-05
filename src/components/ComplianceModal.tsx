@@ -34,13 +34,13 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
             </div>
             <div>
               <h2 className="text-sm font-bold text-slate-100 flex items-center gap-2">
-                <span>Security, Privacy & Clinical Compliance Architecture</span>
+                <span>Security, Privacy &amp; Clinical Compliance Architecture</span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
-                  HIPAA / GDPR / ISO 27799
+                  DPDPA 2023 / ABDM / NABH / NABL
                 </span>
               </h2>
               <p className="text-[11px] text-slate-400">
-                End-to-end data minimization • Cryptographic provenance • Zero-hallucination policy
+                Indian Digital Personal Data Protection Act • Ayushman Bharat Digital Mission • Cryptographic provenance
               </p>
             </div>
           </div>
@@ -59,40 +59,40 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
             <div className="p-4 rounded-xl bg-slate-850 border border-slate-700 space-y-2">
               <div className="flex items-center gap-2 text-emerald-400 font-bold">
                 <Lock className="w-4 h-4" />
-                <span>Data in Transit & at Rest</span>
+                <span>Data in Transit &amp; at Rest (DPDP Act 2023)</span>
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                All document uploads execute over mandatory TLS 1.3 encryption. At-rest documents and extracted metadata are encrypted via dedicated AES-256 keys managed in a Hardware Security Module (HSM).
+                All document uploads execute over TLS 1.3 encryption. At-rest electronic medical records, ABHA IDs, and clinical metadata are stored within India data-boundary zones encrypted via dedicated AES-256 HSM keys.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-850 border border-slate-700 space-y-2">
               <div className="flex items-center gap-2 text-teal-400 font-bold">
                 <Key className="w-4 h-4" />
-                <span>Fine-Grained RBAC & ABAC</span>
+                <span>ABDM Consent Manager &amp; RBAC</span>
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                Strict Attribute-Based Access Control limits document retrieval to authorized healthcare roles (11 institutional roles), active attending care team assignments, and explicit patient consent records.
+                Strict Attribute-Based Access Control and Ayushman Bharat Digital Mission (ABDM) Electronic Consent Manager protocols restrict PHR document retrieval to verified Healthcare Professional Registry (HPR) practitioners.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-850 border border-slate-700 space-y-2">
               <div className="flex items-center gap-2 text-cyan-400 font-bold">
                 <EyeOff className="w-4 h-4" />
-                <span>Data Minimization & Safe LLM</span>
+                <span>NHA Data Minimization &amp; Safe LLM</span>
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                Document context transmitted to the Gemini clinical engine undergoes prompt-injection sanitization. Output schemas are strictly bounded by typed JSON schemas to prevent prompt leaks or hallucinations.
+                Document context transmitted to the clinical NLP engine undergoes Aadhaar/ABHA tokenization and prompt-injection sanitization. Output schemas are strictly bounded by typed JSON schemas to prevent hallucinations.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-850 border border-slate-700 space-y-2">
               <div className="flex items-center gap-2 text-amber-400 font-bold">
                 <FileCheck className="w-4 h-4" />
-                <span>Mandatory Human Review Gates</span>
+                <span>NABH / NABL Human Review Gates</span>
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                Low-confidence OCR (&lt; 85%), high-risk narcotics/anticoagulants, critical lab alerts, and identity matching are isolated into the Human-in-the-Loop review queue prior to official clinical writeback.
+                Low-confidence OCR (&lt; 85%), CDSCO Schedule H/H1 high-risk medications, critical NABL lab panic values, and identity matching are isolated into clinician review queues prior to official hospital writeback.
               </p>
             </div>
           </div>
@@ -100,13 +100,13 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
           {/* Compliance Checklist Table */}
           <div className="border border-slate-800 rounded-xl overflow-hidden">
             <div className="bg-slate-800/80 px-4 py-2 text-xs font-bold text-slate-200 border-b border-slate-700">
-              Regulatory Standards Alignment
+              Indian Healthcare &amp; Regulatory Standards Alignment
             </div>
             <div className="divide-y divide-slate-800 text-[11px]">
               <div className="p-3 flex items-center justify-between">
                 <div>
-                  <strong className="text-slate-200">HIPAA Security Rule (45 CFR Part 160 & 164)</strong>
-                  <div className="text-slate-400">§ 164.312 Technical Safeguards: Access Control, Audit Controls, Integrity, Transmission Security.</div>
+                  <strong className="text-slate-200">Digital Personal Data Protection Act (DPDP Act 2023)</strong>
+                  <div className="text-slate-400">Consent Architecture, Data Fiduciary accountability, Section 7 Medical Emergency exemption &amp; patient rights.</div>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-bold border border-emerald-800">
                   COMPLIANT
@@ -114,8 +114,17 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
               </div>
               <div className="p-3 flex items-center justify-between">
                 <div>
-                  <strong className="text-slate-200">GDPR Article 9 (Special Category Health Data)</strong>
-                  <div className="text-slate-400">Explicit consent processing, pseudonymization for secondary analytics, right of rectification.</div>
+                  <strong className="text-slate-200">Ayushman Bharat Digital Mission (ABDM - NHA)</strong>
+                  <div className="text-slate-400">Milestone 1 (ABHA creation), Milestone 2 (HIP document linking), Milestone 3 (HIU electronic consent exchange).</div>
+                </div>
+                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-bold border border-emerald-800">
+                  CERTIFIED M1-M3
+                </span>
+              </div>
+              <div className="p-3 flex items-center justify-between">
+                <div>
+                  <strong className="text-slate-200">NABH (5th Edition Hospital Standards) &amp; NABL (ISO 15189:2022)</strong>
+                  <div className="text-slate-400">National clinical quality benchmarks, critical diagnostic alert read-back protocols, tamper-proof EMR audit trails.</div>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-bold border border-emerald-800">
                   ENFORCED
@@ -123,8 +132,8 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
               </div>
               <div className="p-3 flex items-center justify-between">
                 <div>
-                  <strong className="text-slate-200">ISO 27799:2016 Health Informatics Security</strong>
-                  <div className="text-slate-400">Health-specific information security management, audit logging, break-glass elevation audit.</div>
+                  <strong className="text-slate-200">National Medical Commission (NMC) &amp; CDSCO Regulations</strong>
+                  <div className="text-slate-400">Registered Medical Practitioner (RMP) sign-off, generic drug nomenclature, Schedule H/H1 warning safeguards.</div>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-bold border border-emerald-800">
                   ALIGNED
@@ -132,8 +141,8 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
               </div>
               <div className="p-3 flex items-center justify-between">
                 <div>
-                  <strong className="text-slate-200">HL7 / FHIR R4 Interoperability</strong>
-                  <div className="text-slate-400">Standardized clinical concept export (Condition, MedicationStatement, Observation).</div>
+                  <strong className="text-slate-200">NRCeS / HL7 FHIR India EHR Profiles</strong>
+                  <div className="text-slate-400">Standardized clinical concept export (Condition, MedicationStatement, Observation, DiagnosticReport).</div>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-teal-950 text-teal-400 font-bold border border-teal-800">
                   SUPPORTED

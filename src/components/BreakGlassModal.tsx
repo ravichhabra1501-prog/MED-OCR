@@ -62,9 +62,9 @@ export const BreakGlassModal: React.FC<BreakGlassModalProps> = ({
         {/* Content */}
         <div className="p-6 space-y-4">
           <div className="p-3 rounded-xl bg-red-950/30 border border-red-800/50 text-red-200 text-xs leading-relaxed">
-            <strong className="text-white block mb-1">Legal & Clinical Notice:</strong>
-            You are requesting emergency override access to <span className="font-bold text-white">{patient.name} ({patient.mrn})</span>.
-            This action bypasses standard departmental access controls and is permanently flagged for review by the Hospital Information Security & Privacy Officer.
+            <strong className="text-white block mb-1">Legal &amp; Clinical Notice (DPDP Act 2023 Sec 7 &amp; ABDM):</strong>
+            You are requesting emergency override access to <span className="font-bold text-white">{patient.name} ({patient.mrn} {patient.abhaId ? `• ABHA: ${patient.abhaId}` : ''})</span>.
+            This action bypasses standard departmental access controls pursuant to DPDP Act 2023 Section 7 (Medical Emergency Processing) and is permanently logged in the NABH/ABDM clinical audit registry.
           </div>
 
           <div>
@@ -100,7 +100,7 @@ export const BreakGlassModal: React.FC<BreakGlassModalProps> = ({
             </label>
             <input
               type="text"
-              placeholder="e.g. Attending on call: Dr. Reed, trauma bay 1..."
+              placeholder="e.g. Attending on call: Dr. Arvind Swaminathan, emergency CCU..."
               value={customReason}
               onChange={(e) => setCustomReason(e.target.value)}
               className="w-full bg-slate-950 text-slate-200 rounded-lg px-3 py-2 border border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-xs"

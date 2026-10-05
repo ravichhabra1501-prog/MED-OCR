@@ -181,8 +181,8 @@ export const LabTrendsModal: React.FC<LabTrendsModalProps> = ({
               <div className="text-lg font-bold font-mono text-emerald-400 mt-1">
                 {currentSeries.refLow} - {currentSeries.refHigh} {currentSeries.unit}
               </div>
-              <span className="text-[10px] text-slate-400">
-                CLIA Accredited Laboratory Standards
+              <span className="text-[10px] text-teal-300 font-medium">
+                NABL Accredited Laboratory Standards (ISO 15189:2022)
               </span>
             </div>
 

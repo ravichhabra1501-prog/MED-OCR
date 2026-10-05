@@ -93,12 +93,12 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="font-bold text-lg tracking-tight text-white flex items-center gap-1.5">
                 MediDoc <span className="text-teal-400 font-mono text-sm px-1.5 py-0.5 rounded bg-teal-950 border border-teal-800/60">AI</span>
               </span>
-              <span className="hidden sm:inline-block text-[11px] uppercase tracking-wider text-slate-400 font-medium">
-                Clinical Document Intelligence
+              <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-orange-300 bg-orange-950/80 px-2 py-0.5 rounded-full border border-orange-800/80">
+                🇮🇳 ABDM Integrated
               </span>
             </div>
             <p className="text-[11px] text-slate-400 hidden md:block">
-              Hospital NLP • OCR Extraction • Terminology Normalization • RAG
+              Ayushman Bharat Digital Health • AIIMS / Fortis Network • NABH Accredited
             </p>
           </div>
         </div>
@@ -116,9 +116,14 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="font-semibold text-slate-200 flex items-center gap-1.5">
                 <span>{currentPatient.name}</span>
                 <span className="text-[10px] text-teal-400 font-mono">{currentPatient.mrn}</span>
+                {currentPatient.abhaAddress && (
+                  <span className="text-[9px] text-emerald-300 font-mono bg-emerald-950/80 px-1 rounded border border-emerald-800 hidden xl:inline">
+                    {currentPatient.abhaAddress}
+                  </span>
+                )}
               </div>
               <div className="text-[11px] text-slate-400">
-                DOB: {currentPatient.dob} ({currentPatient.gender}, {currentPatient.bloodType})
+                DOB: {currentPatient.dob} ({currentPatient.gender}, {currentPatient.bloodType}) • {currentPatient.city || 'India'}
               </div>
             </div>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
@@ -204,7 +209,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onOpenAuditLog}
             className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all"
-            title="Tamper-evident HIPAA Audit Log"
+            title="Tamper-evident DPDP Act & ABDM Audit Log"
           >
             <History className="w-4 h-4 text-slate-400" />
           </button>
@@ -213,7 +218,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onOpenCompliance}
             className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all"
-            title="HIPAA / GDPR Compliance & Security Info"
+            title="ABDM, NABH, DISHA & DPDPA 2023 Compliance & Security Info"
           >
             <Shield className="w-4 h-4 text-emerald-400" />
           </button>
