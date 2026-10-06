@@ -18,6 +18,12 @@ import {
 } from 'lucide-react';
 import { Patient, UserProfile } from '../types/clinical';
 import { MOCK_PATIENTS, MOCK_USERS } from '../data/mockClinicalData';
+import { DOCTOR_PANEL_PATIENTS } from '../data/doctorPanelSeed';
+
+const LOGIN_PATIENTS = [...MOCK_PATIENTS, ...DOCTOR_PANEL_PATIENTS]
+  .filter((patient, index, patients) => patients.findIndex((item) => item.id === patient.id) === index)
+  .sort(() => Math.random() - 0.5)
+  .slice(0, 5);
 
 interface StandaloneLoginPageProps {
   onLoginAsCitizen: (patient: Patient, userProfile: UserProfile) => void;
@@ -29,7 +35,7 @@ export const StandaloneLoginPage: React.FC<StandaloneLoginPageProps> = ({
   onLoginAsDoctor,
 }) => {
   const [selectedRole, setSelectedRole] = useState<'citizen' | 'doctor'>('citizen');
-  const [selectedPatientId, setSelectedPatientId] = useState<string>('P-102945');
+  const [selectedPatientId, setSelectedPatientId] = useState<string>(LOGIN_PATIENTS[0]?.id || 'P-102945');
   const [selectedDoctorId, setSelectedDoctorId] = useState<string>('USR-DOC-101');
 
   const doctorUsers = MOCK_USERS.filter((u) => ['DOCTOR', 'RADIOLOGIST', 'PHARMACIST'].includes(u.role));
@@ -149,7 +155,7 @@ export const StandaloneLoginPage: React.FC<StandaloneLoginPageProps> = ({
                   Select Demo Citizen Identity (ABHA Verified):
                 </label>
                 <div className="space-y-1.5">
-                  {MOCK_PATIENTS.map((p) => (
+                  {LOGIN_PATIENTS.map((p) => (
                     <button
                       key={p.id}
                       type="button"

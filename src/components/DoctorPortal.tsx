@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Users,
   CheckCircle2,
@@ -9,7 +9,6 @@ import {
   Calendar,
   AlertTriangle,
   ArrowRight,
-  ExternalLink,
   Search,
   Filter,
   Stethoscope,
@@ -27,6 +26,7 @@ import {
   DepartmentInfo,
   LabClarification,
   MedicalDocument,
+  DoctorMedicine,
   Patient,
   UserProfile,
 } from '../types/clinical';
@@ -34,8 +34,8 @@ import {
   MOCK_APPOINTMENTS_TODAY,
   MOCK_DEPARTMENT_INFO,
   MOCK_LAB_CLARIFICATIONS,
-  MOCK_CITIZEN_MEDICINES,
 } from '../data/mockClinicalData';
+import { DOCTOR_PANEL_MEDICINES } from '../data/doctorPanelSeed';
 
 interface DoctorPortalProps {
   doctorUser: UserProfile;
@@ -54,13 +54,29 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
   onOpenLabTrends,
   onOpenAuditLog,
 }) => {
-  const [activeTab, setActiveTab] = useState<'attendance' | 'department' | 'labs' | 'medicines'>('attendance');
+  const [activeTab, setActiveTab] = useState<'attendance' | 'patients' | 'department' | 'labs' | 'medicines'>('attendance');
   const [appointments, setAppointments] = useState<Appointment[]>(MOCK_APPOINTMENTS_TODAY);
   const [labClarifications, setLabClarifications] = useState<LabClarification[]>(MOCK_LAB_CLARIFICATIONS);
   const [appointmentFilter, setAppointmentFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [clarificationModalItem, setClarificationModalItem] = useState<LabClarification | null>(null);
   const [clarificationNote, setClarificationNote] = useState<string>('');
+  const [patientSearch, setPatientSearch] = useState('');
+  const [patientStatusFilter, setPatientStatusFilter] = useState('all');
+  const [patientPage, setPatientPage] = useState(1);
+  const [medicineSearch, setMedicineSearch] = useState('');
+  const [medicinePatientFilter, setMedicinePatientFilter] = useState('all');
+  const [medicineNameFilter, setMedicineNameFilter] = useState('all');
+  const [medicinePage, setMedicinePage] = useState(1);
+  const [doctorPatients, setDoctorPatients] = useState<Patient[]>([]);
+  const [activeMedicines, setActiveMedicines] = useState<DoctorMedicine[]>([]);
+  const [patientTotal, setPatientTotal] = useState(0);
+  const [medicineTotal, setMedicineTotal] = useState(0);
+  const [patientPageCount, setPatientPageCount] = useState(1);
+  const [medicinePageCount, setMedicinePageCount] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const pageSize = 10;
 
   const department: DepartmentInfo = MOCK_DEPARTMENT_INFO;
 
@@ -75,6 +91,65 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
 
   // Pending lab clarifications
   const pendingLabsCount = labClarifications.filter((l) => l.doctorClarificationStatus === 'pending').length;
+  const assignedPatientOptions = allPatients.filter((patient) =>
+    patient.assignedDoctorId
+      ? patient.assignedDoctorId === doctorUser.id
+      : patient.primaryPhysician === doctorUser.name
+  );
+  const visiblePatients = doctorPatients;
+  const filteredMedicines = activeMedicines;
+  const visibleMedicines = activeMedicines;
+  const medicineNames = [...new Set(DOCTOR_PANEL_MEDICINES.map((medicine) => medicine.name))].sort();
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const loadDoctorData = async () => {
+      setIsLoading(true);
+      setLoadError(null);
+      try {
+        const patientParams = new URLSearchParams({
+          page: String(patientPage),
+          limit: String(pageSize),
+          search: patientSearch,
+          status: patientStatusFilter,
+        });
+        const medicineParams = new URLSearchParams({
+          page: String(medicinePage),
+          limit: String(pageSize),
+          search: medicineSearch,
+          patientId: medicinePatientFilter,
+          medicine: medicineNameFilter,
+          status: 'Active',
+        });
+        const headers = { 'x-user-id': doctorUser.id, 'x-user-role': doctorUser.role };
+        const [patientsResponse, medicinesResponse] = await Promise.all([
+          fetch(`/api/doctor/patients?${patientParams}`, { headers, signal: controller.signal }),
+          fetch(`/api/doctor/active-medicines?${medicineParams}`, { headers, signal: controller.signal }),
+        ]);
+        if (!patientsResponse.ok || !medicinesResponse.ok) {
+          throw new Error('Unable to load the doctor panel data.');
+        }
+        const [patientsResult, medicinesResult] = await Promise.all([
+          patientsResponse.json(),
+          medicinesResponse.json(),
+        ]);
+        setDoctorPatients(patientsResult.data);
+        setPatientTotal(patientsResult.pagination.total);
+        setPatientPageCount(patientsResult.pagination.totalPages);
+        setActiveMedicines(medicinesResult.data);
+        setMedicineTotal(medicinesResult.pagination.total);
+        setMedicinePageCount(medicinesResult.pagination.totalPages);
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setLoadError(error instanceof Error ? error.message : 'Unable to load the doctor panel data.');
+        }
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false);
+      }
+    };
+    void loadDoctorData();
+    return () => controller.abort();
+  }, [doctorUser.id, doctorUser.role, medicineNameFilter, medicinePage, medicinePatientFilter, medicineSearch, pageSize, patientPage, patientSearch, patientStatusFilter]);
 
   const handleMarkStatus = (aptId: string, newStatus: Appointment['status']) => {
     setAppointments((prev) =>
@@ -192,7 +267,24 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
 
           {/* 2. DEPARTMENT STATION */}
           <div
-            onClick={() => setActiveTab('department')}
+          onClick={() => setActiveTab('patients')}
+          className={`p-4 rounded-xl border transition-all cursor-pointer ${
+            activeTab === 'patients'
+              ? 'bg-cyan-950/70 border-cyan-500 ring-2 ring-cyan-500/20'
+              : 'bg-slate-850 border-slate-700/80 hover:bg-slate-800'
+          }`}
+          >
+          <div className="flex items-center justify-between text-slate-400 mb-1">
+            <span className="font-bold text-[11px] uppercase tracking-wider text-cyan-300">Patient Registry</span>
+            <Users className="w-4 h-4 text-cyan-400" />
+          </div>
+          <div className="text-2xl font-extrabold text-white mt-1">{patientTotal}</div>
+          <div className="text-xs text-cyan-300">Assigned patients</div>
+          <span className="text-[10px] text-slate-400 block mt-1.5 font-medium">Search, filter, and review patient records</span>
+          </div>
+
+          <div
+          onClick={() => setActiveTab('department')}
             className={`p-4 rounded-xl border transition-all cursor-pointer ${
               activeTab === 'department'
                 ? 'bg-blue-950/70 border-blue-500 ring-2 ring-blue-500/20'
@@ -255,7 +347,7 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
               </span>
               <Pill className="w-4 h-4 text-emerald-400" />
             </div>
-            <div className="text-2xl font-extrabold text-white mt-1">84</div>
+            <div className="text-2xl font-extrabold text-white mt-1">{medicineTotal}</div>
             <div className="text-xs text-emerald-300">Reconciled Prescriptions</div>
             <span className="text-[10px] text-slate-400 block mt-1.5 font-medium">
               DAPT Stent compliance & polypharmacy check
@@ -288,6 +380,45 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
 
       {/* Main Content Area */}
       <div className="max-w-7xl mx-auto p-4 sm:p-8 space-y-6 flex-1 w-full">
+        {/* PATIENT REGISTRY */}
+        {activeTab === 'patients' && (
+          <div className="space-y-4">
+            <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-white flex items-center gap-2"><Users className="w-5 h-5 text-cyan-400" />Patient Registry</h2>
+                  <p className="text-xs text-slate-400">Only patients assigned to {doctorUser.name} are shown.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <input value={patientSearch} onChange={(event) => { setPatientSearch(event.target.value); setPatientPage(1); }} placeholder="Search name, ID, phone" className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+                  <select value={patientStatusFilter} onChange={(event) => { setPatientStatusFilter(event.target.value); setPatientPage(1); }} className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                    <option value="all">All statuses</option><option value="Stable">Stable</option><option value="Under Observation">Under Observation</option><option value="Critical">Critical</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            {isLoading ? (
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400">Loading assigned patients…</div>
+            ) : loadError ? (
+              <div className="bg-slate-900 border border-red-800 rounded-2xl p-10 text-center text-sm text-red-300">{loadError}</div>
+            ) : visiblePatients.length === 0 ? (
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400">No assigned patients match your search.</div>
+            ) : (
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead className="bg-slate-950 text-slate-400"><tr><th className="p-3 text-left">Patient</th><th className="p-3 text-left">Age / Gender</th><th className="p-3 text-left">Phone</th><th className="p-3 text-left">Blood</th><th className="p-3 text-left">Last Visit</th><th className="p-3 text-left">Status</th></tr></thead>
+                  <tbody>{visiblePatients.map((patient) => <tr key={patient.id} className="border-t border-slate-800 hover:bg-slate-800/50">
+                    <td className="p-3"><button onClick={() => onSelectPatient(patient)} className="text-left"><div className="font-semibold text-teal-300">{patient.name}</div><div className="text-[10px] text-slate-500">{patient.id} • {patient.mrn}</div></button></td>
+                    <td className="p-3 text-slate-300">{patient.age} / {patient.gender}</td><td className="p-3 text-slate-300">{patient.phone || '—'}</td><td className="p-3 text-slate-300">{patient.bloodType}</td><td className="p-3 text-slate-300">{patient.lastVisitDate || '—'}</td>
+                    <td className="p-3"><span className={`px-2 py-1 rounded-full text-[10px] font-semibold ${patient.status === 'Critical' ? 'bg-red-950 text-red-300' : patient.status === 'Under Observation' ? 'bg-amber-950 text-amber-300' : 'bg-emerald-950 text-emerald-300'}`}>{patient.status || 'Stable'}</span></td>
+                  </tr>)}</tbody>
+                </table>
+              </div>
+            )}
+            <div className="flex items-center justify-between text-xs text-slate-400"><span>{patientTotal} patients</span><div className="flex gap-2"><button disabled={patientPage === 1} onClick={() => setPatientPage((page) => page - 1)} className="px-3 py-1 rounded bg-slate-800 disabled:opacity-40">Previous</button><span className="px-2 py-1">Page {patientPage} / {patientPageCount}</span><button disabled={patientPage === patientPageCount} onClick={() => setPatientPage((page) => page + 1)} className="px-3 py-1 rounded bg-slate-800 disabled:opacity-40">Next</button></div></div>
+          </div>
+        )}
+
         {/* TAB 1: ATTENDANCE & APPOINTMENTS TRACKER */}
         {activeTab === 'attendance' && (
           <div className="space-y-4">
@@ -574,40 +705,20 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {MOCK_CITIZEN_MEDICINES['P-102945'].map((med) => (
-                <div
-                  key={med.id}
-                  className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg space-y-3 text-xs"
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <span className="font-bold text-white text-sm">{med.name}</span>
-                      <div className="text-[11px] text-emerald-400 font-mono">{med.genericName}</div>
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-                      {med.dose}
-                    </span>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1 text-[11px] text-slate-300">
-                    <div><strong>Route & Frequency:</strong> {med.route} • {med.frequency}</div>
-                    <div><strong>Clinical Indication:</strong> {med.indication}</div>
-                    <div><strong>Instruction:</strong> {med.instructions}</div>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
-                    <span className="text-emerald-400 font-semibold">RxNorm Reconciled</span>
-                    <button
-                      onClick={() => onOpenDocumentAnalyzer('P-102945')}
-                      className="text-teal-400 hover:text-teal-300 flex items-center gap-1 font-semibold"
-                    >
-                      <span>Inspect in Prescription Record</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-              ))}
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 text-xs font-semibold">Active Medicines: {medicineTotal}</span>
+                <input value={medicineSearch} onChange={(event) => { setMedicineSearch(event.target.value); setMedicinePage(1); }} placeholder="Search patient or medicine" className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+                <select value={medicinePatientFilter} onChange={(event) => { setMedicinePatientFilter(event.target.value); setMedicinePage(1); }} className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"><option value="all">All patients</option>{assignedPatientOptions.map((patient) => <option key={patient.id} value={patient.id}>{patient.name}</option>)}</select>
+                <select value={medicineNameFilter} onChange={(event) => { setMedicineNameFilter(event.target.value); setMedicinePage(1); }} className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"><option value="all">All medicines</option>{medicineNames.map((name) => <option key={name} value={name}>{name}</option>)}</select>
+              </div>
+              <div className="overflow-x-auto bg-slate-950 rounded-xl border border-slate-800">
+                <table className="w-full text-xs"><thead className="text-slate-400"><tr><th className="p-3 text-left">Patient</th><th className="p-3 text-left">Medicine</th><th className="p-3 text-left">Dosage</th><th className="p-3 text-left">Frequency</th><th className="p-3 text-left">Start Date</th><th className="p-3 text-left">End Date</th><th className="p-3 text-left">Prescribed By</th></tr></thead><tbody>
+                  {visibleMedicines.map((medicine) => <tr key={medicine.id} className="border-t border-slate-800"><td className="p-3"><button onClick={() => onOpenDocumentAnalyzer(medicine.patientId)} className="text-teal-300 hover:text-teal-200">{medicine.patientName}</button><div className="text-[10px] text-slate-500">{medicine.patientId}</div></td><td className="p-3 font-semibold text-white">{medicine.name}</td><td className="p-3 text-slate-300">{medicine.dosage}</td><td className="p-3 text-slate-300">{medicine.frequency} - {medicine.route}</td><td className="p-3 text-slate-300">{medicine.startDate}</td><td className="p-3 text-emerald-300">{medicine.endDate || 'Ongoing'}</td><td className="p-3 text-slate-300">{medicine.prescribedBy}</td></tr>)}
+                </tbody></table>
+              </div>
+              {isLoading ? <div className="p-6 text-center text-sm text-slate-400">Loading active medicines…</div> : loadError ? <div className="p-6 text-center text-sm text-red-300">{loadError}</div> : visibleMedicines.length === 0 && <div className="p-6 text-center text-sm text-slate-400">No active medicines match your filters.</div>}
+              <div className="flex items-center justify-between mt-3 text-xs text-slate-400"><span>{medicineTotal} active medicines</span><div className="flex gap-2"><button disabled={medicinePage === 1} onClick={() => setMedicinePage((page) => page - 1)} className="px-3 py-1 rounded bg-slate-800 disabled:opacity-40">Previous</button><span className="px-2 py-1">Page {medicinePage} / {medicinePageCount}</span><button disabled={medicinePage === medicinePageCount} onClick={() => setMedicinePage((page) => page + 1)} className="px-3 py-1 rounded bg-slate-800 disabled:opacity-40">Next</button></div></div>
             </div>
           </div>
         )}
@@ -713,3 +824,4 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
     </div>
   );
 };
+

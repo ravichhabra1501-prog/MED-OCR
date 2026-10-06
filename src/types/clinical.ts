@@ -232,6 +232,13 @@ export interface Patient {
   gender: 'Male' | 'Female' | 'Other';
   bloodType: string;
   primaryPhysician: string;
+  age?: number;
+  email?: string;
+  address?: string;
+  registrationDate?: string;
+  assignedDoctorId?: string;
+  lastVisitDate?: string;
+  status?: 'Stable' | 'Under Observation' | 'Critical';
   activeConditions: string[];
   knownAllergies: string[];
   recentEncounters: {
@@ -320,6 +327,22 @@ export interface PatientMedicine {
   doseHistory?: DoseChangeHistory[];
 }
 
+export interface DoctorMedicine {
+  id: string;
+  patientId: string;
+  patientName: string;
+  name: string;
+  dosage: string;
+  frequency: string;
+  route: string;
+  startDate: string;
+  endDate: string | null;
+  prescribedBy: string;
+  prescribedById: string;
+  notes: string;
+  status: 'Active' | 'Completed' | 'Discontinued';
+}
+
 export interface DepartmentInfo {
   name: string;
   code: string;
@@ -351,7 +374,8 @@ export interface AuditEvent {
     | 'BREAK_GLASS_ACCESS'
     | 'SEMANTIC_SEARCH'
     | 'FHIR_EXPORT'
-    | 'ROLE_SWITCH';
+    | 'LOGIN'
+    | 'SIGN_OUT';
   documentId?: string;
   patientId?: string;
   details: string;

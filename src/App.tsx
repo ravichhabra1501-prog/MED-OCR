@@ -28,6 +28,7 @@ import {
   MOCK_PATIENTS,
   MOCK_USERS,
 } from './data/mockClinicalData';
+import { DOCTOR_PANEL_PATIENTS } from './data/doctorPanelSeed';
 import { Header } from './components/Header';
 import { DocumentViewer } from './components/DocumentViewer';
 import { EntityInspector } from './components/EntityInspector';
@@ -41,7 +42,6 @@ import { ComplianceModal } from './components/ComplianceModal';
 import { BreakGlassModal } from './components/BreakGlassModal';
 import { CitizenPortal } from './components/CitizenPortal';
 import { DoctorPortal } from './components/DoctorPortal';
-import { LoginModal } from './components/LoginModal';
 import { StandaloneLoginPage } from './components/StandaloneLoginPage';
 
 export default function App() {
@@ -50,13 +50,14 @@ export default function App() {
 
   // Login & Portal Mode: 'citizen' | 'doctor' | 'analyzer'
   const [portalMode, setPortalMode] = useState<'citizen' | 'doctor' | 'analyzer'>('citizen');
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
-
   const [currentUser, setCurrentUser] = useState<UserProfile>(
     MOCK_USERS.find((u) => u.role === 'PATIENT') || MOCK_USERS[8]
   );
   const [currentPatient, setCurrentPatient] = useState<Patient>(MOCK_PATIENTS[0]);
-  const [allPatients, setAllPatients] = useState<Patient[]>(MOCK_PATIENTS);
+  const [allPatients, setAllPatients] = useState<Patient[]>(() => {
+    const existingIds = new Set(MOCK_PATIENTS.map((patient) => patient.id));
+    return [...MOCK_PATIENTS, ...DOCTOR_PANEL_PATIENTS.filter((patient) => !existingIds.has(patient.id))];
+  });
   const [documents, setDocuments] = useState<MedicalDocument[]>(MOCK_DOCUMENTS);
   const [activeDocId, setActiveDocId] = useState<string>('DOC-88211');
   const [selectedEntityId, setSelectedEntityId] = useState<string | null>(null);
@@ -134,6 +135,17 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
   const allReviewTasks = documents.flatMap((d) => d.reviewTasks || []);
   const pendingReviewCount = allReviewTasks.filter((t) => t.status === 'pending').length;
 
+  // Portal access is derived from the authenticated user's assigned role.
+  // A stale or tampered client-side view state cannot expose another role's dashboard.
+  const guardedPortalMode =
+    currentUser.role === 'PATIENT'
+      ? portalMode === 'doctor'
+        ? 'citizen'
+        : portalMode
+      : portalMode === 'citizen'
+        ? 'doctor'
+        : portalMode;
+
   const logAuditEvent = (
     action: AuditEvent['action'],
     details: string,
@@ -154,16 +166,6 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
       isBreakGlass: isBreakGlass ?? isBreakGlassActive,
     };
     setAuditLogs((prev) => [newLog, ...prev]);
-  };
-
-  const handleSelectUser = (user: UserProfile) => {
-    setCurrentUser(user);
-    if (user.role === 'PATIENT') {
-      setPortalMode('citizen');
-    } else {
-      setPortalMode('doctor');
-    }
-    logAuditEvent('ROLE_SWITCH', `Switched active institutional role to ${user.role} (${user.title}).`);
   };
 
   const handleSelectPatient = (patient: Patient) => {
@@ -203,19 +205,19 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
     setCurrentUser(userProfile);
     setPortalMode('citizen');
     setIsAuthenticated(true);
-    logAuditEvent('ROLE_SWITCH', `Citizen logged in: ${patient.name} (${patient.mrn}). View personal health records.`);
+    logAuditEvent('LOGIN', `Citizen logged in: ${patient.name} (${patient.mrn}). View personal health records.`);
   };
 
   const handleLoginAsDoctor = (doctorUser: UserProfile) => {
     setCurrentUser(doctorUser);
     setPortalMode('doctor');
     setIsAuthenticated(true);
-    logAuditEvent('ROLE_SWITCH', `Doctor logged in: ${doctorUser.name} (${doctorUser.title}). Active clinical workstation session.`);
+    logAuditEvent('LOGIN', `Doctor logged in: ${doctorUser.name} (${doctorUser.title}). Active clinical workstation session.`);
   };
 
   const handleSignOut = () => {
     setIsAuthenticated(false);
-    logAuditEvent('ROLE_SWITCH', `User signed out: ${currentUser.name}. Returned to standalone login page.`);
+    logAuditEvent('SIGN_OUT', `User signed out: ${currentUser.name}. Returned to standalone login page.`);
   };
 
   const handleDocumentCreated = (newDoc: MedicalDocument) => {
@@ -357,16 +359,9 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
       {/* Institutional App Header */}
       <Header
         currentUser={currentUser}
-        onSelectUser={handleSelectUser}
-        currentPatient={currentPatient}
-        onSelectPatient={handleSelectPatient}
-        allPatients={allPatients}
         isBreakGlassActive={isBreakGlassActive}
         onToggleBreakGlass={handleToggleBreakGlass}
         pendingReviewCount={pendingReviewCount}
-        portalMode={portalMode}
-        onSwitchPortalMode={(mode) => setPortalMode(mode)}
-        onOpenLoginModal={() => setIsLoginModalOpen(true)}
         onSignOut={handleSignOut}
         onOpenUpload={() => setIsUploadOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
@@ -377,7 +372,7 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
       />
 
       {/* VIEW 1: CITIZEN / PATIENT PORTAL */}
-      {portalMode === 'citizen' && (
+      {guardedPortalMode === 'citizen' && currentUser.role === 'PATIENT' && (
         <CitizenPortal
           patient={currentPatient}
           documents={patientDocuments}
@@ -390,7 +385,7 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
       )}
 
       {/* VIEW 2: DOCTOR CLINICAL WORKSTATION */}
-      {portalMode === 'doctor' && (
+      {guardedPortalMode === 'doctor' && currentUser.role !== 'PATIENT' && (
         <DoctorPortal
           doctorUser={currentUser}
           allPatients={allPatients}
@@ -407,7 +402,7 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
       )}
 
       {/* VIEW 3: FULL DOCUMENT ANALYZER (OCR SPLIT-SCREEN & NLP INSPECTOR) */}
-      {portalMode === 'analyzer' && (
+      {guardedPortalMode === 'analyzer' && (
         <div className="flex-1 flex flex-col">
           {/* Back to Portal Bar */}
           <div className="bg-slate-900 border-b border-slate-800 px-4 sm:px-6 py-2 flex items-center justify-between text-xs print:hidden no-print">
@@ -531,14 +526,6 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
           </div>
         </div>
       )}
-
-      {/* Login Authentication Modal */}
-      <LoginModal
-        isOpen={isLoginModalOpen}
-        onClose={() => setIsLoginModalOpen(false)}
-        onLoginAsCitizen={handleLoginAsCitizen}
-        onLoginAsDoctor={handleLoginAsDoctor}
-      />
 
       {/* Other Clinical Modals */}
       <UploadModal

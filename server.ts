@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
+import { getDoctorActiveMedicines, getDoctorPatients } from './src/server/doctorPanelApi';
 
 dotenv.config();
 
@@ -11,10 +12,52 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const port = parseInt(process.env.PORT || '3000', 10);
+const preferredPort = parseInt(process.env.PORT || '3000', 10);
+const maxPortAttempts = parseInt(process.env.PORT_RETRY_ATTEMPTS || '20', 10);
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+
+type AuthenticatedRequest = express.Request & { user?: { id: string; role: string } };
+
+const authenticateDoctor = (req: AuthenticatedRequest, res: express.Response, next: express.NextFunction) => {
+  const authorization = req.header('authorization');
+  const [scheme, token] = authorization?.split(' ') || [];
+  const tokenParts = scheme?.toLowerCase() === 'bearer' ? token?.split(':') : [];
+  const userId = tokenParts?.[1] || req.header('x-user-id');
+  const role = tokenParts?.[2] || req.header('x-user-role');
+
+  if (!userId || !role) {
+    return res.status(401).json({ error: 'Authentication required.' });
+  }
+  if (role !== 'DOCTOR') {
+    return res.status(403).json({ error: 'Doctor role required.' });
+  }
+  req.user = { id: userId, role };
+  return next();
+};
+
+app.get('/api/doctor/patients', authenticateDoctor, (req: AuthenticatedRequest, res) => {
+  const result = getDoctorPatients(req.user!.id, {
+    page: Number(req.query.page),
+    limit: Number(req.query.limit),
+    search: String(req.query.search || ''),
+    status: (req.query.status as 'Stable' | 'Under Observation' | 'Critical' | 'all' | undefined) || 'all',
+  });
+  res.json(result);
+});
+
+app.get('/api/doctor/active-medicines', authenticateDoctor, (req: AuthenticatedRequest, res) => {
+  const result = getDoctorActiveMedicines(req.user!.id, {
+    page: Number(req.query.page),
+    limit: Number(req.query.limit),
+    search: String(req.query.search || ''),
+    patientId: String(req.query.patientId || 'all'),
+    medicine: String(req.query.medicine || 'all'),
+    status: (req.query.status as 'Active' | 'Completed' | 'Discontinued' | 'all' | undefined) || 'Active',
+  });
+  res.json(result);
+});
 
 // Initialize Google GenAI on the server side
 const ai = new GoogleGenAI({
@@ -583,14 +626,33 @@ async function startServer() {
     });
   } else {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        watch: null,
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   }
 
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`MediDoc AI Server listening on port ${port}`);
+  listenWithPortFallback(preferredPort);
+}
+
+function listenWithPortFallback(port: number, attempt = 0) {
+  const server = app.listen(port, '0.0.0.0', () => {
+    console.log(`MediDoc AI Server listening at http://localhost:${port}`);
+  });
+
+  server.once('error', (error: NodeJS.ErrnoException) => {
+    if (error.code === 'EADDRINUSE' && attempt < maxPortAttempts) {
+      const nextPort = port + 1;
+      console.warn(`Port ${port} is already in use. Trying ${nextPort}...`);
+      listenWithPortFallback(nextPort, attempt + 1);
+      return;
+    }
+
+    throw error;
   });
 }
 

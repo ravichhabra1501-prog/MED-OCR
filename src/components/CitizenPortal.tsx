@@ -49,14 +49,62 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
   onOpenDocument,
   onOpenSearch,
 }) => {
+  const appointmentStorageKey = `medidoc-appointments-${patient.id}`;
   const [activeTab, setActiveTab] = useState<'overview' | 'diagnoses' | 'reports' | 'medicines' | 'appointments'>('overview');
   const [medicineViewMode, setMedicineViewMode] = useState<'timeline' | 'grid'>('timeline');
   const [selectedDiagnosis, setSelectedDiagnosis] = useState<DiagnosisWithImage | null>(null);
+  const [appointments, setAppointments] = useState<Appointment[]>(() => {
+    const savedAppointments = localStorage.getItem(appointmentStorageKey);
+    if (savedAppointments) {
+      try {
+        return JSON.parse(savedAppointments) as Appointment[];
+      } catch {
+        localStorage.removeItem(appointmentStorageKey);
+      }
+    }
+    return MOCK_APPOINTMENTS_TODAY.filter((appointment) => appointment.patientId === patient.id);
+  });
+  const [appointmentDate, setAppointmentDate] = useState('');
+  const [appointmentTime, setAppointmentTime] = useState('');
+  const [appointmentReason, setAppointmentReason] = useState('Follow-up consultation');
+  const [bookingMessage, setBookingMessage] = useState<string | null>(null);
 
   // Retrieve patient diagnoses, medicines, and appointments
   const diagnoses = MOCK_CITIZEN_DIAGNOSES[patient.id] || MOCK_CITIZEN_DIAGNOSES['P-102945'] || [];
   const medicines = MOCK_CITIZEN_MEDICINES[patient.id] || MOCK_CITIZEN_MEDICINES['P-102945'] || [];
-  const appointments = MOCK_APPOINTMENTS_TODAY.filter((a) => a.patientId === patient.id);
+
+  const handleScheduleAppointment = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!appointmentDate || !appointmentTime) return;
+
+    const appointment: Appointment = {
+      id: `APT-${Date.now()}`,
+      patientId: patient.id,
+      patientName: patient.name,
+      mrn: patient.mrn,
+      time: appointmentTime,
+      date: appointmentDate,
+      department: 'Outpatient Consultation Desk',
+      doctorName: patient.primaryPhysician,
+      doctorRole: 'Primary Physician',
+      status: 'scheduled',
+      type: 'Consultation',
+      chiefComplaint: appointmentReason.trim() || 'Follow-up consultation',
+      roomNumber: 'To be confirmed',
+    };
+
+    setAppointments((current) => {
+      const updatedAppointments = [...current, appointment].sort((left, right) =>
+        `${left.date}T${left.time}`.localeCompare(`${right.date}T${right.time}`)
+      );
+      localStorage.setItem(appointmentStorageKey, JSON.stringify(updatedAppointments));
+      return updatedAppointments;
+    });
+    setAppointmentDate('');
+    setAppointmentTime('');
+    setAppointmentReason('Follow-up consultation');
+    setBookingMessage('Appointment scheduled successfully.');
+  };
 
   // Default selected diagnosis for modal/inspector
   const currentSelectedDiag = selectedDiagnosis || diagnoses[0];
@@ -137,13 +185,9 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
           </div>
 
           <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-xl">
-            <span className="text-slate-400 text-[11px] block">Next Appointment</span>
-            <span className="text-base font-bold text-amber-400">
-              {appointments[0] ? appointments[0].time : 'Today'}
-            </span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">
-              {appointments[0] ? appointments[0].department : 'Cardiology Suite'}
-            </span>
+            <span className="text-slate-400 text-[11px] block">Appointments</span>
+            <span className="text-base font-bold text-amber-400">{appointments.length} Scheduled</span>
+            <span className="text-[10px] text-slate-400 block mt-0.5">Details available in Appointments</span>
           </div>
         </div>
       </div>
@@ -478,7 +522,7 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
         )}
 
         {/* SECTION 4: APPOINTMENTS */}
-        {(activeTab === 'overview' || activeTab === 'appointments') && (
+        {activeTab === 'appointments' && (
           <div className="space-y-4 pt-4">
             <div className="flex items-center justify-between">
               <div>
@@ -492,6 +536,52 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
               </div>
             </div>
 
+            <form onSubmit={handleScheduleAppointment} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+              <div>
+                <h3 className="text-sm font-bold text-white">Schedule an appointment</h3>
+                <p className="text-xs text-slate-400">Choose a date and time for your next consultation.</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label className="text-xs text-slate-300">
+                  Date
+                  <input
+                    required
+                    type="date"
+                    min={new Date().toISOString().slice(0, 10)}
+                    value={appointmentDate}
+                    onChange={(event) => setAppointmentDate(event.target.value)}
+                    onClick={(event) => event.currentTarget.showPicker?.()}
+                    className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white"
+                  />
+                </label>
+                <label className="text-xs text-slate-300">
+                  Time
+                  <input
+                    required
+                    type="time"
+                    value={appointmentTime}
+                    onChange={(event) => setAppointmentTime(event.target.value)}
+                    onClick={(event) => event.currentTarget.showPicker?.()}
+                    className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white"
+                  />
+                </label>
+                <label className="text-xs text-slate-300">
+                  Reason
+                  <input
+                    value={appointmentReason}
+                    onChange={(event) => setAppointmentReason(event.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white"
+                  />
+                </label>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-emerald-300" role="status">{bookingMessage}</span>
+                <button type="submit" className="rounded-lg bg-teal-600 px-4 py-2 text-xs font-bold text-white hover:bg-teal-500">
+                  Schedule Appointment
+                </button>
+              </div>
+            </form>
+
             <div className="space-y-3">
               {appointments.map((apt) => (
                 <div
@@ -500,7 +590,7 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-amber-300 text-sm">{apt.time} Today</span>
+                      <span className="font-bold text-amber-300 text-sm">{apt.date} at {apt.time}</span>
                       <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
                         {apt.type}
                       </span>
