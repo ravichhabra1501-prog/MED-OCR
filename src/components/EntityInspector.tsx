@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Activity,
   Pill,
@@ -17,13 +17,7 @@ import {
   HelpCircle,
   Search,
   FileText,
-  Save,
-  ChevronDown,
-  ChevronUp,
-  CheckCircle2,
   Sparkles,
-  ClipboardList,
-  PlusCircle,
 } from 'lucide-react';
 import {
   AllergyEntity,
@@ -46,8 +40,6 @@ interface EntityInspectorProps {
   onModifyEntity: (entityType: string, entityId: string, updatedData: any) => void;
   userRole: UserRole;
   patient?: Patient;
-  longitudinalNotes?: string;
-  onSaveLongitudinalNotes?: (notes: string) => void;
   doctorName?: string;
 }
 
@@ -59,87 +51,12 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
   onModifyEntity,
   userRole,
   patient,
-  longitudinalNotes = '',
-  onSaveLongitudinalNotes,
   doctorName,
 }) => {
-  const [activeTab, setActiveTab] = useState<'all' | 'diagnoses' | 'medications' | 'labs' | 'allergies' | 'vitals' | 'negations' | 'notes'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'diagnoses' | 'medications' | 'labs' | 'allergies' | 'vitals' | 'negations'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [editingEntityId, setEditingEntityId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<any>({});
-
-  // Doctor Longitudinal Notes state (persists across document views)
-  const [localNotes, setLocalNotes] = useState<string>(longitudinalNotes);
-  const [isNotesExpanded, setIsNotesExpanded] = useState<boolean>(true);
-  const [showSaveToast, setShowSaveToast] = useState<boolean>(false);
-  const [lastSavedTimestamp, setLastSavedTimestamp] = useState<string>('Synced with patient record');
-
-  // Sync when patient changes or longitudinalNotes prop updates
-  useEffect(() => {
-    setLocalNotes(longitudinalNotes);
-  }, [longitudinalNotes, patient?.id]);
-
-  const handleNotesChange = (text: string) => {
-    setLocalNotes(text);
-    if (onSaveLongitudinalNotes) {
-      onSaveLongitudinalNotes(text);
-    }
-  };
-
-  const handleManualSave = () => {
-    if (onSaveLongitudinalNotes) {
-      onSaveLongitudinalNotes(localNotes);
-    }
-    setLastSavedTimestamp(`Saved at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
-    setShowSaveToast(true);
-    setTimeout(() => setShowSaveToast(false), 2500);
-  };
-
-  // Quick insertion helpers for doctor notes
-  const insertTemplate = (templateText: string) => {
-    const updated = localNotes ? `${localNotes}\n\n${templateText}` : templateText;
-    setLocalNotes(updated);
-    if (onSaveLongitudinalNotes) {
-      onSaveLongitudinalNotes(updated);
-    }
-  };
-
-  // Insert currently selected clinical entity into longitudinal notes
-  const insertSelectedEntityFinding = () => {
-    if (!selectedEntityId) return;
-
-    // Search across document entities
-    const diag = document.diagnoses.find((d) => d.id === selectedEntityId);
-    if (diag) {
-      insertTemplate(`• Finding [Diagnosis]: ${diag.normalizedName || diag.text} (ICD-10: ${diag.icd10Code}) - ${diag.clinicalStatus} (Confidence: ${Math.round(diag.confidence * 100)}%)`);
-      return;
-    }
-
-    const med = document.medications.find((m) => m.id === selectedEntityId);
-    if (med) {
-      insertTemplate(`• Finding [Medication]: ${med.normalizedName || med.text} ${med.dose} ${med.route} ${med.frequency} (RxNorm: ${med.rxNormCode}) - Indication: ${med.indication || 'N/A'}`);
-      return;
-    }
-
-    const lab = document.labResults.find((l) => l.id === selectedEntityId);
-    if (lab) {
-      insertTemplate(`• Finding [Lab Result]: ${lab.testName} = ${lab.value} ${lab.unit} (Ref: ${lab.referenceRange}) - Status: ${lab.status.toUpperCase()} (LOINC: ${lab.loincCode})`);
-      return;
-    }
-
-    const alg = document.allergies.find((a) => a.id === selectedEntityId);
-    if (alg) {
-      insertTemplate(`• Finding [Allergy]: ${alg.substance} - Reaction: ${alg.reaction} (Severity: ${alg.severity})`);
-      return;
-    }
-
-    const vit = document.vitalSigns.find((v) => v.id === selectedEntityId);
-    if (vit) {
-      insertTemplate(`• Finding [Vital Sign]: ${vit.name} = ${vit.value} ${vit.unit} (${vit.status})`);
-      return;
-    }
-  };
-
   const isClinician = ['DOCTOR', 'NURSE', 'PHARMACIST', 'LAB_TECHNICIAN', 'HOSPITAL_ADMIN'].includes(userRole);
 
   const getConfidenceBadge = (confidence: number) => {
@@ -295,147 +212,11 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
             <span>Pertinent Negatives</span>
             <span className="px-1 text-[10px] rounded bg-slate-900/60">{document.negations.length}</span>
           </button>
-          <button
-            onClick={() => setActiveTab('notes')}
-            className={`px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 ${
-              activeTab === 'notes'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'bg-amber-950/40 text-amber-300 border border-amber-800/60 hover:bg-amber-900/50'
-            }`}
-            title="View and edit longitudinal notes for this patient across all documents"
-          >
-            <ClipboardList className="w-3.5 h-3.5" />
-            <span>Doctor Notes</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-400" title="Persists across document views" />
-          </button>
         </div>
       </div>
 
-      {/* Entity Cards & Longitudinal Notes Scrollable List */}
+      {/* Entity Cards Scrollable List */}
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
-        {/* DOCTOR'S LONGITUDINAL PATIENT NOTES COMPONENT (PERSISTS ACROSS DOCUMENT VIEWS) */}
-        {(activeTab === 'all' || activeTab === 'notes') && (
-          <div className="bg-slate-950 border border-amber-900/60 rounded-2xl p-3.5 shadow-lg space-y-2.5 mb-2">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/30">
-                  <ClipboardList className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-xs text-white">Doctor's Longitudinal Patient Notes</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
-                      PERSISTS ACROSS DOCS
-                    </span>
-                  </div>
-                  <p className="text-[10px] text-slate-400 mt-0.5">
-                    Active Patient: <strong className="text-slate-200">{patient?.name || 'Active Patient'}</strong> ({patient?.mrn || 'MRN'}) • Current View: <span className="font-mono text-teal-400">{document.id}</span>
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setIsNotesExpanded(!isNotesExpanded)}
-                  className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
-                  title={isNotesExpanded ? 'Collapse notes' : 'Expand notes'}
-                >
-                  {isNotesExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            {/* Expanded Content with Textarea */}
-            {isNotesExpanded && (
-              <div className="space-y-2.5 pt-1">
-                {/* Quick Clinical Template Chips & Selected Entity Insertion */}
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px] bg-slate-900/70 p-2 rounded-xl border border-slate-800">
-                  <span className="text-slate-400 text-[10px] font-semibold">Templates:</span>
-                  <button
-                    type="button"
-                    onClick={() => insertTemplate(`[Clinical Impression - ${new Date().toLocaleDateString()}]\n`)}
-                    className="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-mono text-[10px] transition-colors"
-                  >
-                    + Impression
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => insertTemplate(`[Clinical Plan & Next Steps]\n`)}
-                    className="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-mono text-[10px] transition-colors"
-                  >
-                    + Plan
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => insertTemplate(`[Medication Reconciliation]\n`)}
-                    className="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-mono text-[10px] transition-colors"
-                  >
-                    + Med Reconcile
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => insertTemplate(`[Follow-Up Timeline]\n`)}
-                    className="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-mono text-[10px] transition-colors"
-                  >
-                    + Follow-Up
-                  </button>
-
-                  {selectedEntityId && (
-                    <button
-                      type="button"
-                      onClick={insertSelectedEntityFinding}
-                      className="px-2.5 py-0.5 rounded-lg bg-teal-950 text-teal-200 hover:bg-teal-900 border border-teal-600 font-mono text-[10px] flex items-center gap-1 transition-all ml-auto"
-                      title="Append selected entity findings directly into longitudinal notes"
-                    >
-                      <PlusCircle className="w-3 h-3 text-teal-400" />
-                      <span>Insert Selected Finding</span>
-                    </button>
-                  )}
-                </div>
-
-                {/* The Persistent Longitudinal Text-Area Component */}
-                <div className="relative">
-                  <textarea
-                    value={localNotes}
-                    onChange={(e) => handleNotesChange(e.target.value)}
-                    rows={activeTab === 'notes' ? 14 : 6}
-                    placeholder="Enter doctor's longitudinal narrative, cross-document clinical synthesis, diagnostic impressions, and treatment trajectory notes for this patient..."
-                    className="w-full bg-slate-900 text-slate-100 text-xs font-mono p-3 rounded-xl border border-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500/80 resize-y leading-relaxed shadow-inner placeholder:text-slate-500"
-                  />
-                </div>
-
-                {/* Action Footer */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-400">
-                  <div className="flex items-center gap-2">
-                    <span>{localNotes.trim() ? localNotes.trim().split(/\s+/).length : 0} words</span>
-                    <span>•</span>
-                    <span>{localNotes.length} chars</span>
-                    <span>•</span>
-                    <span className="text-slate-500">{lastSavedTimestamp}</span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    {showSaveToast && (
-                      <span className="text-emerald-400 font-semibold flex items-center gap-1 animate-fadeIn">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Saved to Patient EMR!</span>
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={handleManualSave}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs transition-colors shadow-sm"
-                    >
-                      <Save className="w-3.5 h-3.5" />
-                      <span>Save Note to EMR</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
         {/* DIAGNOSES */}
         {(activeTab === 'all' || activeTab === 'diagnoses') && document.diagnoses.length > 0 && (
           <div className="space-y-2">

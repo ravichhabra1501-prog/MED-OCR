@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   TrendingUp,
   LayoutGrid,
+  MessageCircle,
 } from 'lucide-react';
 import {
   Appointment,
@@ -28,6 +29,8 @@ import {
   MedicalDocument,
   Patient,
   PatientMedicine,
+  ChatMessage,
+  UserProfile,
 } from '../types/clinical';
 import {
   MOCK_CITIZEN_DIAGNOSES,
@@ -35,12 +38,16 @@ import {
   MOCK_APPOINTMENTS_TODAY,
 } from '../data/mockClinicalData';
 import { MedicationTimeline } from './MedicationTimeline';
+import { ChatPanel } from './ChatPanel';
 
 interface CitizenPortalProps {
   patient: Patient;
   documents: MedicalDocument[];
   onOpenDocument: (documentId: string) => void;
   onOpenSearch: () => void;
+  currentUser: UserProfile;
+  messages: ChatMessage[];
+  onSendMessage: (body: string) => void;
 }
 
 export const CitizenPortal: React.FC<CitizenPortalProps> = ({
@@ -48,9 +55,12 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
   documents,
   onOpenDocument,
   onOpenSearch,
+  currentUser,
+  messages,
+  onSendMessage,
 }) => {
   const appointmentStorageKey = `medidoc-appointments-${patient.id}`;
-  const [activeTab, setActiveTab] = useState<'overview' | 'diagnoses' | 'reports' | 'medicines' | 'appointments'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'diagnoses' | 'reports' | 'medicines' | 'appointments' | 'messages'>('overview');
   const [medicineViewMode, setMedicineViewMode] = useState<'timeline' | 'grid'>('timeline');
   const [selectedDiagnosis, setSelectedDiagnosis] = useState<DiagnosisWithImage | null>(null);
   const [appointments, setAppointments] = useState<Appointment[]>(() => {
@@ -252,6 +262,18 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
             <Calendar className="w-3.5 h-3.5" />
             <span>Appointments</span>
             <span className="px-1.5 py-0.2 rounded-full bg-slate-950 text-[10px]">{appointments.length}</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('messages')}
+            className={`px-3.5 py-2 rounded-xl font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+              activeTab === 'messages'
+                ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/20'
+                : 'text-slate-300 hover:bg-slate-800'
+            }`}
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>Messages</span>
+            {messages.length > 0 && <span className="px-1.5 py-0.2 rounded-full bg-slate-950 text-[10px]">{messages.length}</span>}
           </button>
         </div>
       </div>
@@ -522,6 +544,21 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
         )}
 
         {/* SECTION 4: APPOINTMENTS */}
+        {activeTab === 'messages' && (
+          <div className="space-y-4 pt-4">
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <MessageCircle className="w-5 h-5 text-cyan-400" />
+                <span>Messages with your care team</span>
+              </h2>
+              <p className="text-xs text-slate-400 mt-1">Send non-emergency questions and care updates to your doctor.</p>
+            </div>
+            <ChatPanel patient={patient} currentUser={currentUser} messages={messages} onSendMessage={onSendMessage} />
+            <p className="text-[11px] text-amber-300 bg-amber-950/30 border border-amber-900/50 rounded-xl px-3 py-2">For emergencies, call 108 or 112. This chat is not monitored for urgent symptoms.</p>
+          </div>
+        )}
+
+        {/* SECTION 5: APPOINTMENTS */}
         {activeTab === 'appointments' && (
           <div className="space-y-4 pt-4">
             <div className="flex items-center justify-between">

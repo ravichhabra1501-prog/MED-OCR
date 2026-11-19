@@ -16,8 +16,8 @@ const medicines = uniqueById(DOCTOR_PANEL_MEDICINES);
 const patientIds = new Set([...MOCK_PATIENTS.map((patient) => patient.id), ...patients.map((patient) => patient.id)]);
 const activeMedicines = medicines.filter((medicine) => isActiveMedicine(medicine));
 
-if (patients.length < 25 || patients.length > 30) {
-  throw new Error(`Expected 25-30 seeded patients, found ${patients.length}.`);
+if (patients.length < 45 || patients.length > 55) {
+  throw new Error(`Expected 45-55 seeded patients, found ${patients.length}.`);
 }
 
 if (new Set(patients.map((patient) => patient.email)).size !== patients.length) {

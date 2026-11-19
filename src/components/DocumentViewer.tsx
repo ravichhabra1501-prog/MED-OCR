@@ -93,6 +93,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
     primaryPhysician: patient?.primaryPhysician || 'Dr. Arvind Swaminathan, MD, DM, FACC',
     insuranceScheme: patient?.insuranceScheme || 'PM-JAY Ayushman Bharat / Cashless TPA',
   });
+  const canEditReport = userRole === 'DOCTOR';
 
   useEffect(() => {
     if (patient) {
@@ -136,6 +137,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
   };
 
   const handleSavePatientUpdates = (e?: React.FormEvent) => {
+    if (!canEditReport) return;
     if (e) e.preventDefault();
     const updatedPatient: Patient = {
       id: patientEditForm.id,
@@ -580,15 +582,17 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
                   <span className="text-[10px] text-teal-800 font-mono hidden sm:inline">
                     National Health Claims Registry
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setIsEditingPatient(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs transition-all shadow-xs cursor-pointer"
-                    title="Edit patient demographics or assign a different patient to this report"
-                  >
-                    <Edit3 className="w-3.5 h-3.5" />
-                    <span>Edit Patient Details</span>
-                  </button>
+                  {canEditReport && (
+                    <button
+                      type="button"
+                      onClick={() => setIsEditingPatient(true)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs transition-all shadow-xs cursor-pointer"
+                      title="Edit patient demographics or assign a different patient to this report"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>Edit Patient Details</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -600,14 +604,16 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
                     <strong className="text-slate-900 text-xs font-bold">
                       {patient?.name || patientEditForm.name}
                     </strong>
-                    <button
-                      type="button"
-                      onClick={() => setIsEditingPatient(true)}
-                      className="no-print text-teal-600 hover:text-teal-800 p-0.5 hover:bg-teal-50 rounded transition-colors"
-                      title="Edit patient demographics"
-                    >
-                      <Edit2 className="w-3 h-3" />
-                    </button>
+                    {canEditReport && (
+                      <button
+                        type="button"
+                        onClick={() => setIsEditingPatient(true)}
+                        className="no-print text-teal-600 hover:text-teal-800 p-0.5 hover:bg-teal-50 rounded transition-colors"
+                        title="Edit patient demographics"
+                      >
+                        <Edit2 className="w-3 h-3" />
+                      </button>
+                    )}
                   </div>
                 </div>
                 <div>
@@ -663,13 +669,15 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
                   <ShieldCheck className="w-3 h-3 text-emerald-600" />
                   <span>Demographics verified with NHA Master Registry. You can edit or reassign patient data anytime.</span>
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setIsEditingPatient(true)}
-                  className="text-teal-700 hover:text-teal-900 font-semibold underline text-[10px]"
-                >
-                  Modify Demographics
-                </button>
+                {canEditReport && (
+                  <button
+                    type="button"
+                    onClick={() => setIsEditingPatient(true)}
+                    className="text-teal-700 hover:text-teal-900 font-semibold underline text-[10px]"
+                  >
+                    Modify Demographics
+                  </button>
+                )}
               </div>
             </div>
 
@@ -1232,7 +1240,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
       </div>
 
       {/* Patient Demographics Editor Modal (no-print) */}
-      {isEditingPatient && (
+      {isEditingPatient && canEditReport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs no-print">
           <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}

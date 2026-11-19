@@ -69,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="font-bold text-lg tracking-tight text-white flex items-center gap-1.5">
-                MediDoc <span className="text-teal-400 font-mono text-sm px-1.5 py-0.5 rounded bg-teal-950 border border-teal-800/60">AI</span>
+                Medical Document <span className="text-teal-400 font-mono text-sm px-1.5 py-0.5 rounded bg-teal-950 border border-teal-800/60">AI</span>
               </span>
               <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-orange-300 bg-orange-950/80 px-2 py-0.5 rounded-full border border-orange-800/80">
                 🇮🇳 ABDM Integrated

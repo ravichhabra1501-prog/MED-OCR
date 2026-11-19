@@ -8,7 +8,7 @@ const authorizeDoctorEndpoint = (role: 'DOCTOR' | 'PATIENT') => {
   return 200;
 };
 
-assert.ok(DOCTOR_PANEL_PATIENTS.length >= 25 && DOCTOR_PANEL_PATIENTS.length <= 30);
+assert.ok(DOCTOR_PANEL_PATIENTS.length >= 45 && DOCTOR_PANEL_PATIENTS.length <= 55);
 assert.equal(new Set(DOCTOR_PANEL_PATIENTS.map((patient) => patient.id)).size, DOCTOR_PANEL_PATIENTS.length);
 assert.ok(DOCTOR_PANEL_PATIENTS.every((patient) => DOCTOR_PANEL_MEDICINES.some((medicine) => medicine.patientId === patient.id)));
 assert.ok(DOCTOR_PANEL_MEDICINES.some((medicine) => medicine.status === 'Completed'));

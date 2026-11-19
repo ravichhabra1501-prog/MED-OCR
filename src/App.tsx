@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import {
   AuditEvent,
+  ChatMessage,
   Citation,
   MedicalDocument,
   Patient,
@@ -29,6 +30,7 @@ import {
   MOCK_USERS,
 } from './data/mockClinicalData';
 import { DOCTOR_PANEL_PATIENTS } from './data/doctorPanelSeed';
+import { DOCTOR_PANEL_REPORTS } from './data/doctorPanelReports';
 import { Header } from './components/Header';
 import { DocumentViewer } from './components/DocumentViewer';
 import { EntityInspector } from './components/EntityInspector';
@@ -44,6 +46,8 @@ import { CitizenPortal } from './components/CitizenPortal';
 import { DoctorPortal } from './components/DoctorPortal';
 import { StandaloneLoginPage } from './components/StandaloneLoginPage';
 
+const CHAT_STORAGE_KEY = 'medidoc-chat-messages';
+
 export default function App() {
   // Standalone Login State: starts on the standalone login page
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -58,7 +62,7 @@ export default function App() {
     const existingIds = new Set(MOCK_PATIENTS.map((patient) => patient.id));
     return [...MOCK_PATIENTS, ...DOCTOR_PANEL_PATIENTS.filter((patient) => !existingIds.has(patient.id))];
   });
-  const [documents, setDocuments] = useState<MedicalDocument[]>(MOCK_DOCUMENTS);
+  const [documents, setDocuments] = useState<MedicalDocument[]>([...MOCK_DOCUMENTS, ...DOCTOR_PANEL_REPORTS]);
   const [activeDocId, setActiveDocId] = useState<string>('DOC-88211');
   const [selectedEntityId, setSelectedEntityId] = useState<string | null>(null);
 
@@ -74,51 +78,14 @@ export default function App() {
 
   // Tamper-evident Audit Logs
   const [auditLogs, setAuditLogs] = useState<AuditEvent[]>(MOCK_AUDIT_LOGS);
-
-  // Longitudinal Doctor Notes per Patient (persists across document views)
-  const [patientLongitudinalNotes, setPatientLongitudinalNotes] = useState<Record<string, string>>({
-    'P-102945': `[Longitudinal Clinical Progress Narrative - Dr. Arvind Swaminathan, MD, DM]
-Active Patient: Rajesh Sharma (MRN: MRN-DEL-489201 | ABHA: 91-4821-3901-8842) • CCU Bed 402B
-Hospital: Fortis Escorts Heart Institute & AIIMS Cardiac Care Network, New Delhi
-Primary Pathology: Acute NSTEMI s/p emergent Drug-Eluting Stent (DES, Xience 3.0x18mm) to mid-LAD.
-
-[Clinical Trajectory & Inpatient Progress]
-Post-percutaneous coronary intervention (PCI) day 3. Hemodynamically compensated, chest pain-free without recurrent angina, palpitations, or orthopnea. Peak troponin I has cleared from 0.42 ng/mL to 0.08 ng/mL. Bedside 2D echocardiogram confirms preserved LVEF at 52% with mild hypokinesia of the anterior septum.
-
-[Medication Reconciliation & Discharge Regimen]
-1. Dual Antiplatelet Therapy (DAPT): Ecosprin 75mg PO daily + Deplatt / Clopilet 75mg PO daily (Mandatory 12-month course).
-2. Lipid optimization: Atorva 40mg PO QHS (target LDL < 55 mg/dL).
-3. Blood pressure / Cardioprotection: Telma 40mg PO daily.
-4. Glycemic management: Glycomet 500mg SR PO BID with meals.
-5. Emergency rescue standby: Sorbitrate 5mg SL PRN for sudden chest pain (Emergency Ambulance: 108 / 112).
-6. Outpatient cardiac rehabilitation referral initiated under Ayushman Bharat wellness center. Discharge approved.`,
-    'P-102946': `[Longitudinal Clinical Progress Narrative - Dr. Vikramaditya Joshi, MD, DM]
-Active Patient: Sunita Patel (MRN: MRN-MUM-489202 | ABHA: 91-7723-4019-2184)
-Hospital: Kokilaben Dhirubhai Ambani Hospital & Medical Research Institute, Mumbai
-Primary Pathology: Chronic Kidney Disease Stage 4 with Severe Hyperkalemic Crisis (K+ 6.2 mmol/L).
-
-[Clinical Trajectory & Renal Protocol]
-Telemetry continuous monitoring active. 12-lead ECG confirmed no PR prolongation or QRS widening. Administered Lokelma (Sodium Zirconium Cyclosilicate) 10g TID suspension alongside 10% Calcium Gluconate IV membrane stabilization. Paused Losartan therapy temporarily. Repeat stat potassium and ABG ordered for morning rounds.`,
-    'P-102947': `[Longitudinal Clinical Progress Narrative - Dr. Rajeshwari Sengupta, MD, DNB]
-Active Patient: Amitav Banerjee (MRN: MRN-KOL-489203 | ABHA: 91-3810-5928-1104)
-Hospital: Manipal Hospital & AMRI Respiratory Center, Salt Lake, Kolkata
-Primary Pathology: COPD with Acute Exacerbation and Right Lower Lobe Bacterial Lobar Pneumonia.
-
-[Longitudinal Management Plan]
-HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute pulmonary embolism safely ruled out on contrast CT. Completed initial IV Ceftriaxone; stepped down to oral Augmentin 625 Duo BID and Budecort/Formoterol inhaler. SpO2 stable at 95% on room air. Pulmonary rehab and spirometry follow-up in 2 weeks.`
+  const [chatMessages, setChatMessages] = useState<Record<string, ChatMessage[]>>(() => {
+    try {
+      const saved = localStorage.getItem(CHAT_STORAGE_KEY);
+      return saved ? JSON.parse(saved) as Record<string, ChatMessage[]> : {};
+    } catch {
+      return {};
+    }
   });
-
-  const handleSaveDoctorNotes = (patientId: string, notes: string) => {
-    setPatientLongitudinalNotes((prev) => ({
-      ...prev,
-      [patientId]: notes,
-    }));
-    logAuditEvent(
-      'ENTITY_EXTRACTION',
-      `Updated longitudinal clinical notes for ${currentPatient.name} (${currentPatient.mrn}). Length: ${notes.length} chars.`,
-      activeDocId
-    );
-  };
 
   // Active document object
   const activeDocument =
@@ -215,6 +182,23 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
     logAuditEvent('LOGIN', `Doctor logged in: ${doctorUser.name} (${doctorUser.title}). Active clinical workstation session.`);
   };
 
+  const handleSendChatMessage = (patientId: string, body: string) => {
+    const message: ChatMessage = {
+      id: `CHAT-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      patientId,
+      senderId: currentUser.id,
+      senderName: currentUser.name,
+      senderRole: currentUser.role,
+      body,
+      createdAt: new Date().toISOString(),
+    };
+    setChatMessages((current) => {
+      const updated = { ...current, [patientId]: [...(current[patientId] || []), message] };
+      localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(updated));
+      return updated;
+    });
+  };
+
   const handleSignOut = () => {
     setIsAuthenticated(false);
     logAuditEvent('SIGN_OUT', `User signed out: ${currentUser.name}. Returned to standalone login page.`);
@@ -304,6 +288,16 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
     logAuditEvent('HUMAN_REVIEW_MODIFY', `Review task ${taskId} modified to "${updatedVal}". Reason: ${reason}`);
   };
 
+  const handleUpdateSummary = (summary: string) => {
+    if (currentUser.role !== 'DOCTOR') return;
+    setDocuments((prev) => prev.map((doc) => (
+      doc.id === activeDocument.id
+        ? { ...doc, summaries: { ...doc.summaries, oneParagraph: summary } }
+        : doc
+    )));
+    logAuditEvent('ENTITY_EXTRACTION', `Doctor updated the clinical summary description for ${activeDocument.id}.`, activeDocument.id);
+  };
+
   const handleRejectReviewTask = (taskId: string, reason: string) => {
     setDocuments((prev) =>
       prev.map((doc) => ({
@@ -381,6 +375,9 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
             setPortalMode('analyzer');
           }}
           onOpenSearch={() => setIsSearchOpen(true)}
+          currentUser={currentUser}
+          messages={chatMessages[currentPatient.id] || []}
+          onSendMessage={(body) => handleSendChatMessage(currentPatient.id, body)}
         />
       )}
 
@@ -398,6 +395,8 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
           }}
           onOpenLabTrends={() => setIsLabTrendsOpen(true)}
           onOpenAuditLog={() => setIsAuditLogOpen(true)}
+          chatMessages={chatMessages}
+          onSendChatMessage={handleSendChatMessage}
         />
       )}
 
@@ -509,8 +508,6 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
                 onModifyEntity={handleModifyEntity}
                 userRole={currentUser.role}
                 patient={currentPatient}
-                longitudinalNotes={patientLongitudinalNotes[currentPatient.id] || ''}
-                onSaveLongitudinalNotes={(notes) => handleSaveDoctorNotes(currentPatient.id, notes)}
                 doctorName={currentUser.name}
               />
             </div>
@@ -522,6 +519,7 @@ HRCT chest confirmed right lower lobe consolidation with air bronchograms; acute
               document={activeDocument}
               userRole={currentUser.role}
               onCitationClick={handleCitationClick}
+              onUpdateSummary={currentUser.role === 'DOCTOR' ? handleUpdateSummary : undefined}
             />
           </div>
         </div>

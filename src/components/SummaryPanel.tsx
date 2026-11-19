@@ -1,16 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   FileText,
   Users,
   Heart,
   FileCheck,
   Download,
-  Printer,
   Sparkles,
   Link,
   ChevronRight,
   ShieldCheck,
   Pill,
+  Edit2,
+  Save,
+  X,
 } from 'lucide-react';
 import { Citation, ClinicalSummaries, MedicalDocument, UserRole } from '../types/clinical';
 
@@ -18,12 +20,14 @@ interface SummaryPanelProps {
   document: MedicalDocument;
   userRole: UserRole;
   onCitationClick: (citation: Citation) => void;
+  onUpdateSummary?: (summary: string) => void;
 }
 
 export const SummaryPanel: React.FC<SummaryPanelProps> = ({
   document,
   userRole,
   onCitationClick,
+  onUpdateSummary,
 }) => {
   // Set default view tailored to current user role
   const getDefaultFormat = () => {
@@ -35,7 +39,121 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({
   };
 
   const [activeFormat, setActiveFormat] = useState<string>(getDefaultFormat());
+  const [isEditingSummary, setIsEditingSummary] = useState(false);
+  const [summaryDraft, setSummaryDraft] = useState(document.summaries.oneParagraph);
   const summaries = document.summaries;
+  const canEditSummary = userRole === 'DOCTOR' && Boolean(onUpdateSummary);
+
+  useEffect(() => {
+    setSummaryDraft(document.summaries.oneParagraph);
+    setIsEditingSummary(false);
+  }, [document.id, document.summaries.oneParagraph]);
+
+  const handleSaveSummary = () => {
+    const summary = summaryDraft.trim();
+    if (!summary || !onUpdateSummary) return;
+    onUpdateSummary(summary);
+    setIsEditingSummary(false);
+  };
+
+  const escapePdfText = (value: string) =>
+    value
+      .normalize('NFKD')
+      .replace(/[^\x20-\x7E]/g, '?')
+      .replace(/([\\()])/g, '\\$1');
+
+  const createPdf = (title: string, metadata: string, text: string) => {
+    const wrapText = (value: string, maxLength: number) =>
+      value.split(/\r?\n/).flatMap((paragraph) => {
+        if (!paragraph.trim()) return [''];
+        const words = paragraph.split(/\s+/);
+        const lines: string[] = [];
+        let line = '';
+        words.forEach((word) => {
+          if ((line + (line ? ' ' : '') + word).length > maxLength && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line += (line ? ' ' : '') + word;
+          }
+        });
+        if (line) lines.push(line);
+        return lines;
+      });
+
+    const lines = [title, metadata, '', ...wrapText(text, 86)];
+    const linesPerPage = 38;
+    const pages = Array.from({ length: Math.max(1, Math.ceil(lines.length / linesPerPage)) }, (_, index) =>
+      lines.slice(index * linesPerPage, (index + 1) * linesPerPage)
+    );
+    const objects: string[] = [
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    ];
+    const pageReferences: string[] = [];
+
+    pages.forEach((pageLines) => {
+      const content = [
+        'BT',
+        '/F1 16 Tf',
+        '1 0 0 1 54 738 Tm',
+        `(${escapePdfText(pageLines[0] || '')}) Tj`,
+        '/F1 9 Tf',
+        '1 0 0 1 54 720 Tm',
+        `(${escapePdfText(pageLines[1] || '')}) Tj`,
+        '/F1 11 Tf',
+        ...pageLines.slice(2).map((line, index) => `1 0 0 1 54 ${702 - index * 18} Tm (${escapePdfText(line)}) Tj`),
+        'ET',
+      ].join('\n');
+      const contentObjectNumber = objects.length + 1;
+      objects.push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+      const pageObjectNumber = objects.length + 1;
+      objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${contentObjectNumber} 0 R >>`);
+      pageReferences.push(`${pageObjectNumber} 0 R`);
+    });
+
+    objects[1] = `<< /Type /Pages /Kids [${pageReferences.join(' ')}] /Count ${pageReferences.length} >>`;
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    objects.forEach((object, index) => {
+      offsets.push(pdf.length);
+      pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+    });
+    const xrefOffset = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+    offsets.slice(1).forEach((offset) => {
+      pdf += `${String(offset).padStart(10, '0')} 00000 n \n`;
+    });
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+    return new TextEncoder().encode(pdf);
+  };
+
+  const handleDownloadDocument = () => {
+    const summaryText = userRole === 'PATIENT' ? summaries.patientFriendlyText : (
+      activeFormat === 'patient_friendly'
+        ? summaries.patientFriendlyText
+        : activeFormat === 'sbar'
+          ? `${summaries.sbarHandover.situation}\n\n${summaries.sbarHandover.background}\n\n${summaries.sbarHandover.assessment}\n\n${summaries.sbarHandover.recommendation}`
+          : activeFormat === 'medication_rec'
+            ? summaries.medicationReconciliationText
+            : activeFormat === 'insurance'
+              ? summaries.insuranceAuditText
+              : summaries.oneParagraph
+    );
+    const pdf = createPdf(
+      document.title,
+      `Document ${document.id} - ${document.documentType}`,
+      summaryText
+    );
+    const blob = new Blob([pdf], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const link = window.document.createElement('a');
+    link.href = url;
+    link.download = `${document.id}-clinical-report.pdf`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   // Export FHIR Bundle
   const handleExportFHIR = () => {
@@ -123,12 +241,24 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({
               <span>Export FHIR R4 Bundle</span>
             </button>
             <button
-              onClick={() => window.print()}
+              onClick={handleDownloadDocument}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition-colors"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Print Summary</span>
+              <Download className="w-3.5 h-3.5" />
+              <span>Download Document</span>
             </button>
+            {canEditSummary && (
+              <button
+                onClick={() => {
+                  setActiveFormat('executive');
+                  setIsEditingSummary((editing) => !editing);
+                }}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-950 hover:bg-blue-900 text-blue-300 border border-blue-800 font-medium transition-colors"
+              >
+                <Edit2 className="w-3.5 h-3.5" />
+                <span>{isEditingSummary ? 'Close Editor' : 'Edit Summary'}</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -196,12 +326,31 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({
           <div className="lg:col-span-2 space-y-4">
             {activeFormat === 'executive' && (
               <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 leading-relaxed text-slate-200">
-                <div className="font-semibold text-teal-300 text-xs mb-2 uppercase tracking-wider">
-                  One-Paragraph Comprehensive Clinical Episode Overview
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <div className="font-semibold text-teal-300 text-xs uppercase tracking-wider">
+                    One-Paragraph Comprehensive Clinical Episode Overview
+                  </div>
+                  {canEditSummary && isEditingSummary && (
+                    <span className="text-[10px] text-blue-300 uppercase tracking-wider font-bold">Doctor edit mode</span>
+                  )}
                 </div>
-                <p className="text-slate-200 text-[13px] leading-relaxed">
-                  {summaries.oneParagraph}
-                </p>
+                {canEditSummary && isEditingSummary ? (
+                  <div className="space-y-3">
+                    <textarea
+                      value={summaryDraft}
+                      onChange={(event) => setSummaryDraft(event.target.value)}
+                      rows={6}
+                      className="w-full rounded-xl border border-blue-700 bg-slate-950 px-3 py-2.5 text-[13px] leading-relaxed text-slate-100 outline-none focus:border-blue-400"
+                      aria-label="Edit clinical summary description"
+                    />
+                    <div className="flex justify-end gap-2">
+                      <button onClick={() => { setSummaryDraft(summaries.oneParagraph); setIsEditingSummary(false); }} className="flex items-center gap-1.5 rounded-lg bg-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-600"><X className="w-3.5 h-3.5" />Cancel</button>
+                      <button onClick={handleSaveSummary} disabled={!summaryDraft.trim()} className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-40"><Save className="w-3.5 h-3.5" />Save summary</button>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-slate-200 text-[13px] leading-relaxed">{summaries.oneParagraph}</p>
+                )}
               </div>
             )}
 

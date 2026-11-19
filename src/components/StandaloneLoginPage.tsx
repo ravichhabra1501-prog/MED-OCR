@@ -63,7 +63,7 @@ export const StandaloneLoginPage: React.FC<StandaloneLoginPageProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-lg text-white tracking-tight">
-                  MediDoc <span className="text-teal-400 font-mono text-xs px-1.5 py-0.5 rounded bg-teal-950 border border-teal-800">AI</span>
+                  Medical Document <span className="text-teal-400 font-mono text-xs px-1.5 py-0.5 rounded bg-teal-950 border border-teal-800">AI</span>
                 </span>
                 <span className="text-xs font-bold text-orange-400 bg-orange-950/80 px-2 py-0.5 rounded-full border border-orange-800/80 hidden sm:inline">
                   🇮🇳 Ayushman Bharat Digital Mission (ABDM)
@@ -318,7 +318,7 @@ export const StandaloneLoginPage: React.FC<StandaloneLoginPageProps> = ({
       {/* Footer Info */}
       <footer className="border-t border-slate-850 bg-slate-950 py-4 px-6 text-center text-xs text-slate-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>MediDoc AI Hospital Operating System • Version 3.4.2</span>
+          <span>Medical Document AI Hospital Operating System • Version 3.4.2</span>
           <span>Role-Based Access Control • HL7 FHIR R4 Compliant • ISO 27799</span>
         </div>
       </footer>

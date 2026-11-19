@@ -20,6 +20,16 @@ export interface UserProfile {
   avatar: string;
 }
 
+export interface ChatMessage {
+  id: string;
+  patientId: string;
+  senderId: string;
+  senderName: string;
+  senderRole: UserRole;
+  body: string;
+  createdAt: string;
+}
+
 export type DocumentType =
   | 'discharge_summary'
   | 'laboratory_report'

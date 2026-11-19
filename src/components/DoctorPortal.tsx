@@ -20,6 +20,7 @@ import {
   ThumbsUp,
   RefreshCw,
   Eye,
+  MessageCircle,
 } from 'lucide-react';
 import {
   Appointment,
@@ -29,6 +30,7 @@ import {
   DoctorMedicine,
   Patient,
   UserProfile,
+  ChatMessage,
 } from '../types/clinical';
 import {
   MOCK_APPOINTMENTS_TODAY,
@@ -36,6 +38,7 @@ import {
   MOCK_LAB_CLARIFICATIONS,
 } from '../data/mockClinicalData';
 import { DOCTOR_PANEL_MEDICINES } from '../data/doctorPanelSeed';
+import { ChatPanel } from './ChatPanel';
 
 interface DoctorPortalProps {
   doctorUser: UserProfile;
@@ -44,6 +47,8 @@ interface DoctorPortalProps {
   onOpenDocumentAnalyzer: (patientId: string, documentId?: string) => void;
   onOpenLabTrends: () => void;
   onOpenAuditLog: () => void;
+  chatMessages: Record<string, ChatMessage[]>;
+  onSendChatMessage: (patientId: string, body: string) => void;
 }
 
 export const DoctorPortal: React.FC<DoctorPortalProps> = ({
@@ -53,6 +58,8 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
   onOpenDocumentAnalyzer,
   onOpenLabTrends,
   onOpenAuditLog,
+  chatMessages,
+  onSendChatMessage,
 }) => {
   const [activeTab, setActiveTab] = useState<'attendance' | 'patients' | 'department' | 'labs' | 'medicines'>('attendance');
   const [appointments, setAppointments] = useState<Appointment[]>(MOCK_APPOINTMENTS_TODAY);
@@ -76,7 +83,9 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
   const [medicinePageCount, setMedicinePageCount] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const pageSize = 10;
+  const [chatPatient, setChatPatient] = useState<Patient | null>(null);
+  const patientPageSize = 100;
+  const medicinePageSize = 10;
 
   const department: DepartmentInfo = MOCK_DEPARTMENT_INFO;
 
@@ -109,13 +118,13 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
       try {
         const patientParams = new URLSearchParams({
           page: String(patientPage),
-          limit: String(pageSize),
+          limit: String(patientPageSize),
           search: patientSearch,
           status: patientStatusFilter,
         });
         const medicineParams = new URLSearchParams({
           page: String(medicinePage),
-          limit: String(pageSize),
+          limit: String(medicinePageSize),
           search: medicineSearch,
           patientId: medicinePatientFilter,
           medicine: medicineNameFilter,
@@ -149,7 +158,7 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
     };
     void loadDoctorData();
     return () => controller.abort();
-  }, [doctorUser.id, doctorUser.role, medicineNameFilter, medicinePage, medicinePatientFilter, medicineSearch, pageSize, patientPage, patientSearch, patientStatusFilter]);
+  }, [doctorUser.id, doctorUser.role, medicineNameFilter, medicinePage, medicinePatientFilter, medicineSearch, patientPage, patientSearch, patientStatusFilter]);
 
   const handleMarkStatus = (aptId: string, newStatus: Appointment['status']) => {
     setAppointments((prev) =>
@@ -218,6 +227,20 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
           </div>
 
           <div className="flex items-center gap-2.5">
+            <select
+              value=""
+              onChange={(event) => {
+                const patient = allPatients.find((item) => item.id === event.target.value);
+                if (patient) setChatPatient(patient);
+              }}
+              className="max-w-[14rem] rounded-xl border border-emerald-700 bg-emerald-950/70 px-3 py-2.5 text-xs font-semibold text-emerald-200 outline-none focus:border-emerald-400"
+              aria-label="Start a conversation with any patient"
+            >
+              <option value="">Chat with any patient</option>
+              {allPatients.map((patient) => (
+                <option key={patient.id} value={patient.id}>{patient.name} - {patient.mrn}</option>
+              ))}
+            </select>
             <button
               onClick={() => onOpenDocumentAnalyzer('P-102945')}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition-all shadow-md shadow-teal-600/20"
@@ -263,24 +286,6 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
             <span className="text-[10px] text-teal-300 block mt-1.5 font-medium">
               {attendanceRate}% attendance rate ({completedCount} completed, {inProgressCount} in room)
             </span>
-          </div>
-
-          {/* 2. DEPARTMENT STATION */}
-          <div
-          onClick={() => setActiveTab('patients')}
-          className={`p-4 rounded-xl border transition-all cursor-pointer ${
-            activeTab === 'patients'
-              ? 'bg-cyan-950/70 border-cyan-500 ring-2 ring-cyan-500/20'
-              : 'bg-slate-850 border-slate-700/80 hover:bg-slate-800'
-          }`}
-          >
-          <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="font-bold text-[11px] uppercase tracking-wider text-cyan-300">Patient Registry</span>
-            <Users className="w-4 h-4 text-cyan-400" />
-          </div>
-          <div className="text-2xl font-extrabold text-white mt-1">{patientTotal}</div>
-          <div className="text-xs text-cyan-300">Assigned patients</div>
-          <span className="text-[10px] text-slate-400 block mt-1.5 font-medium">Search, filter, and review patient records</span>
           </div>
 
           <div
@@ -378,20 +383,40 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
         </div>
       </div>
 
+      {chatPatient && (
+        <div className="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-label={`Chat with ${chatPatient.name}`}>
+          <div className="w-full max-w-2xl max-h-full overflow-y-auto">
+            <div className="flex justify-end mb-2">
+              <button onClick={() => setChatPatient(null)} className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white">Close chat</button>
+            </div>
+            <ChatPanel
+              patient={chatPatient}
+              currentUser={doctorUser}
+              messages={chatMessages[chatPatient.id] || []}
+              onSendMessage={(body) => onSendChatMessage(chatPatient.id, body)}
+            />
+          </div>
+        </div>
+      )}
+
       {/* Main Content Area */}
       <div className="max-w-7xl mx-auto p-4 sm:p-8 space-y-6 flex-1 w-full">
         {/* PATIENT REGISTRY */}
         {activeTab === 'patients' && (
           <div className="space-y-4">
-            <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800">
+            <div className="bg-gradient-to-br from-cyan-950/80 via-slate-900 to-slate-900 p-5 rounded-2xl border border-cyan-900/70 shadow-lg shadow-cyan-950/20">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-bold text-white flex items-center gap-2"><Users className="w-5 h-5 text-cyan-400" />Patient Registry</h2>
-                  <p className="text-xs text-slate-400">Only patients assigned to {doctorUser.name} are shown.</p>
+                  <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-cyan-300 font-bold"><Activity className="w-3.5 h-3.5" />Clinical overview</div>
+                  <h2 className="text-xl font-bold text-white mt-1 flex items-center gap-2"><Users className="w-5 h-5 text-cyan-400" />Patient Registry</h2>
+                  <p className="text-xs text-slate-400 mt-1">All patients assigned to {doctorUser.name} are available here.</p>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <input value={patientSearch} onChange={(event) => { setPatientSearch(event.target.value); setPatientPage(1); }} placeholder="Search name, ID, phone" className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
-                  <select value={patientStatusFilter} onChange={(event) => { setPatientStatusFilter(event.target.value); setPatientPage(1); }} className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                <div className="flex flex-wrap gap-2 sm:min-w-[24rem]">
+                  <label className="relative flex-1 min-w-[12rem]">
+                    <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-500" />
+                    <input value={patientSearch} onChange={(event) => { setPatientSearch(event.target.value); setPatientPage(1); }} placeholder="Search name, ID, phone" className="w-full bg-slate-950/80 border border-slate-700 rounded-lg pl-9 pr-3 py-2.5 text-xs text-white outline-none focus:border-cyan-500" />
+                  </label>
+                  <select value={patientStatusFilter} onChange={(event) => { setPatientStatusFilter(event.target.value); setPatientPage(1); }} className="bg-slate-950/80 border border-slate-700 rounded-lg px-3 py-2.5 text-xs text-white">
                     <option value="all">All statuses</option><option value="Stable">Stable</option><option value="Under Observation">Under Observation</option><option value="Critical">Critical</option>
                   </select>
                 </div>
@@ -404,15 +429,32 @@ export const DoctorPortal: React.FC<DoctorPortalProps> = ({
             ) : visiblePatients.length === 0 ? (
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400">No assigned patients match your search.</div>
             ) : (
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-x-auto">
-                <table className="w-full text-xs">
-                  <thead className="bg-slate-950 text-slate-400"><tr><th className="p-3 text-left">Patient</th><th className="p-3 text-left">Age / Gender</th><th className="p-3 text-left">Phone</th><th className="p-3 text-left">Blood</th><th className="p-3 text-left">Last Visit</th><th className="p-3 text-left">Status</th></tr></thead>
-                  <tbody>{visiblePatients.map((patient) => <tr key={patient.id} className="border-t border-slate-800 hover:bg-slate-800/50">
-                    <td className="p-3"><button onClick={() => onSelectPatient(patient)} className="text-left"><div className="font-semibold text-teal-300">{patient.name}</div><div className="text-[10px] text-slate-500">{patient.id} • {patient.mrn}</div></button></td>
-                    <td className="p-3 text-slate-300">{patient.age} / {patient.gender}</td><td className="p-3 text-slate-300">{patient.phone || '—'}</td><td className="p-3 text-slate-300">{patient.bloodType}</td><td className="p-3 text-slate-300">{patient.lastVisitDate || '—'}</td>
-                    <td className="p-3"><span className={`px-2 py-1 rounded-full text-[10px] font-semibold ${patient.status === 'Critical' ? 'bg-red-950 text-red-300' : patient.status === 'Under Observation' ? 'bg-amber-950 text-amber-300' : 'bg-emerald-950 text-emerald-300'}`}>{patient.status || 'Stable'}</span></td>
-                  </tr>)}</tbody>
-                </table>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+                {visiblePatients.map((patient) => {
+                  const status = patient.status || 'Stable';
+                  const statusClasses = status === 'Critical' ? 'bg-red-950/70 text-red-300 border-red-800/80' : status === 'Under Observation' ? 'bg-amber-950/70 text-amber-300 border-amber-800/80' : 'bg-emerald-950/70 text-emerald-300 border-emerald-800/80';
+                  return (
+                    <article key={patient.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 hover:border-cyan-700/80 hover:bg-slate-900/90 transition-colors">
+                      <div className="flex items-start justify-between gap-3">
+                        <button onClick={() => onSelectPatient(patient)} className="flex items-center gap-3 text-left min-w-0">
+                          <span className="w-10 h-10 rounded-xl bg-cyan-950 border border-cyan-800 flex items-center justify-center text-cyan-300 font-bold shrink-0">{patient.name.charAt(0)}</span>
+                          <span className="min-w-0"><span className="block font-semibold text-white truncate">{patient.name}</span><span className="block text-[10px] text-slate-500 truncate">{patient.mrn}</span></span>
+                        </button>
+                        <span className={`px-2 py-1 rounded-full border text-[10px] font-semibold whitespace-nowrap ${statusClasses}`}>{status}</span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3 mt-4 text-xs">
+                        <div><span className="block text-[10px] uppercase tracking-wider text-slate-500">Profile</span><span className="text-slate-300">{patient.age} yrs · {patient.gender}</span></div>
+                        <div><span className="block text-[10px] uppercase tracking-wider text-slate-500">Blood group</span><span className="text-slate-300">{patient.bloodType || '—'}</span></div>
+                        <div><span className="block text-[10px] uppercase tracking-wider text-slate-500">Last visit</span><span className="text-slate-300">{patient.lastVisitDate || '—'}</span></div>
+                        <div><span className="block text-[10px] uppercase tracking-wider text-slate-500">Phone</span><span className="text-slate-300 truncate block">{patient.phone || '—'}</span></div>
+                      </div>
+                      <div className="mt-4 grid grid-cols-2 gap-2">
+                        <button onClick={() => onSelectPatient(patient)} className="rounded-lg border border-cyan-800/80 bg-cyan-950/40 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-900/60 hover:text-white transition-colors">Open patient chart</button>
+                        <button onClick={() => setChatPatient(patient)} className="rounded-lg border border-emerald-800/80 bg-emerald-950/40 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-900/60 hover:text-white transition-colors flex items-center justify-center gap-1.5"><MessageCircle className="w-3.5 h-3.5" />Chat</button>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             )}
             <div className="flex items-center justify-between text-xs text-slate-400"><span>{patientTotal} patients</span><div className="flex gap-2"><button disabled={patientPage === 1} onClick={() => setPatientPage((page) => page - 1)} className="px-3 py-1 rounded bg-slate-800 disabled:opacity-40">Previous</button><span className="px-2 py-1">Page {patientPage} / {patientPageCount}</span><button disabled={patientPage === patientPageCount} onClick={() => setPatientPage((page) => page + 1)} className="px-3 py-1 rounded bg-slate-800 disabled:opacity-40">Next</button></div></div>

@@ -1,5 +1,5 @@
 {
-  "name": "MediDoc AI - Hospital & Medical Document Analyzer",
+  "name": "Medical Document AI - Hospital & Medical Document Analyzer",
   "description": "Clinical-grade Indian medical document analyzer with Ayushman Bharat Digital Mission (ABDM) integration, ABHA health records, NABL lab telemetry, PM-JAY & DPDP Act 2023 compliance.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
